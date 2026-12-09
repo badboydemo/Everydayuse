@@ -2,8 +2,8 @@
 
 A general-purpose repo for everyday work: research, building, experiments and planning that don't belong to a specific repository yet.
 
-Each session gets one folder, named after the session. When something grows into a real project, it can be moved to its own repo.
+One folder per topic, only when we commit something. When a topic grows into a real project, it can be moved to its own repo.
 
-## Sessions
+## Topics
 
-- [`fractals-strategy-training-and-indicator-planning/`](fractals-strategy-training-and-indicator-planning/): Fractal Model trainer, answer sheet (video checks, PDF gaps, indicator design questions), reference PDF and video links.
+- [`fractal-model/`](fractal-model/): Fractal Model trainer, answer sheet (video checks, PDF gaps, indicator design questions), reference PDF and video links.
