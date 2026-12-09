@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fractal Model: Answer Sheet</title>
+<meta name="claude:search" content="A paper-style answer sheet for checking a candle-chart trading routine against three videos. Tap to answer short questions with small bullish and bearish chart pictures, then answer open design questions for a future multi-timeframe indicator, including a step-through mock-up. Answers save automatically. Works like a survey or checklist form.">
+<style>
+:root{--paper:#efe9dc;--card:#faf6ec;--line:#d5cbb6;--ink:#211c16;--mut:#7a705f;--acc:#c4501b;--teal:#0e8896;--grey:#4a4a4a;--good:#2e7d5b;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 0 80px}
+main{max-width:640px;margin:0 auto;padding:0 12px}
+.mono,.tab,.badge,.chip,.stage,.cap,h2.k{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{padding:16px 0 8px;border-bottom:3px double var(--ink)}
+h1{font:700 25px/1.1 Georgia,serif;margin:0}
+.sub{font-size:13px;color:var(--mut);margin-top:4px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0 0;border-bottom:1px solid var(--ink)}
+.tabs{display:flex;overflow-x:auto}
+.tab{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:9px 10px 7px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;letter-spacing:.03em;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{border:0;border-right:1.5px solid var(--ink);padding:6px 10px;font-size:12px;background:none;font-weight:700}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--ink);color:var(--paper)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{border:1.5px solid var(--ink);background:none;padding:7px 11px;font-weight:700;font-size:13px;border-radius:2px}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.stat{font-size:12px;color:var(--mut)}
+.intro{font-size:15px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px;margin:12px 0}
+.card h2{font:700 18px/1.2 Georgia,serif;margin:0 0 4px}
+.badge{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);margin-right:6px;letter-spacing:.06em}
+.say{font-size:13px;color:#5b5243;border-left:3px solid var(--acc);padding-left:8px;margin:6px 0}
+.plain{font-size:15px;margin:6px 0}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px;margin:8px 0}
+.pic{background:#fff;border:1px solid var(--line)}
+.pic svg{display:block;width:100%;height:auto}
+.cap{font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 6px 0}
+.cap.bu{color:var(--teal)}.cap.be{color:var(--grey)}
+.q{border-top:1px dotted var(--mut);padding:10px 0 4px;margin-top:8px}
+.qt{font-size:16px;font-weight:700}
+.stage{display:inline-block;font-size:10px;font-weight:700;border:1px solid var(--mut);color:var(--mut);padding:0 5px;margin-right:6px;letter-spacing:.06em;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1.5px solid var(--ink);background:#fff;padding:7px 10px;font-size:13px;font-weight:700;border-radius:2px;line-height:1.2;text-align:left}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip.ns{border-style:dashed;color:var(--mut);border-color:var(--mut)}.chip.ns.on{background:var(--mut);color:#fff}
+.inp{display:flex;gap:6px}
+.inp input{font:14px inherit;border:1px solid var(--line);background:#fff;padding:7px 8px;border-radius:2px;min-width:0}
+.inp .t{width:96px;flex:none}.inp .n{flex:1}
+.pipe{display:flex;overflow-x:auto;gap:0;padding:2px 0 8px}
+.pipe span{flex:none;font:700 11px ui-monospace,monospace;background:#fff;border:1px solid var(--ink);padding:6px 8px;position:relative;margin-right:10px;white-space:nowrap}
+.pipe span:not(:last-child):after{content:"→";position:absolute;right:-12px;top:5px;color:var(--mut)}
+.pipe span.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table.t{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+table.t td,table.t th{border:1px solid var(--ink);padding:5px 7px;text-align:left}
+table.t th{background:var(--paper)}
+.ok{color:var(--good);font-weight:700}.wait{color:var(--mut)}.up{color:var(--teal);font-weight:700}.dn{color:var(--grey);font-weight:700}
+.state{display:inline-block;font:700 12px ui-monospace,monospace;padding:3px 8px;color:#fff;background:var(--grey)}
+.slider{display:flex;gap:8px;align-items:center;margin:8px 0}
+.slider input{flex:1}
+.copybox{width:100%;height:120px;font:12px ui-monospace,monospace;display:none}
+.warn{font-size:12px;color:var(--mut);margin-top:8px}
+.note{background:#f2e7d3;border:1px solid var(--line);padding:8px 10px;font-size:14px;margin:8px 0}
+
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:8px 0}
+.op{background:#fff;border:1.5px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.op .oh{display:flex;align-items:center;gap:6px;padding:4px 6px;border-bottom:1px solid var(--line);font:700 12px ui-monospace,Menlo,monospace}
+.op .ol{background:var(--ink);color:var(--paper);min-width:20px;height:20px;padding:0 3px;display:grid;place-items:center;font-size:12px}
+.op .ob{padding:4px;flex:1;display:flex;align-items:center;justify-content:center}
+.op svg{width:100%;height:auto;display:block}
+.op .ot{font-size:12px;padding:4px 6px;border-top:1px solid var(--line);color:#5b5243}
+.dirrow{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;margin-top:6px}
+.dirrow.bu{color:var(--teal)}.dirrow.be{color:var(--grey)}
+.qv{margin:4px 0}
+.qv>svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Fractal Model: Answer Sheet</h1>
+  <div class="sub">Tap to answer. Short notes are fine. Answers save on their own.</div>
+</header>
+<div class="top">
+  <div class="tabs" id="tabs"></div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+<div class="tools">
+  <div class="seg" id="dirseg"><button data-d="both" class="on">Both</button><button data-d="bull">Bullish</button><button data-d="bear">Bearish</button></div>
+  <button class="btn pri" id="copy">Copy my answers</button>
+  <span class="stat" id="stat"></span>
+</div>
+<textarea class="copybox" id="copybox" readonly></textarea>
+<div id="view"></div>
+<div class="warn" id="syncnote"></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UPc='#26c6da',DNc='#5c5c5c',ACC='#c4501b',PUR='#6a3fb5',BAD='#c0392b',GOOD='#0e8896',MUT='#7a705f';
+
+/* ============ chart helper ============ */
+function chart(c,o={}){
+  const W=o.w||340,H=o.h||200,pl=8,pr=o.noAxis?8:34,pt=24,pb=22;
+  const L=o.lines||[],T=o.tags||[],B=o.boxes||[],Bd=o.bands||[];
+  let mn=1e9,mx=-1e9;
+  c.forEach(k=>{mn=Math.min(mn,k.l);mx=Math.max(mx,k.h)});
+  L.forEach(l=>{mn=Math.min(mn,l.p);mx=Math.max(mx,l.p)});
+  B.forEach(b=>{mn=Math.min(mn,b.p1,b.p2);mx=Math.max(mx,b.p1,b.p2)});
+  mn-=.8;mx+=.8;
+  const y=p=>pt+(mx-p)/(mx-mn)*(H-pt-pb),sl=(W-pl-pr)/(o.n||c.length),x=i=>pl+sl*(i+.5),bw=Math.min(22,sl*.58);
+  const txt=(X,Y,t,col,a='middle',sz=10.5)=>`<text x="${X}" y="${Y}" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="${a}" style="paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:Helvetica,Arial,sans-serif">${esc(t)}</text>`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'candlestick chart')}">`;
+  Bd.forEach(b=>{s+=`<rect x="${x(b.i1)-sl/2}" y="0" width="${(b.i2-b.i1+1)*sl}" height="${H}" fill="${b.fill}"/>`;if(b.label)s+=txt(x(b.i1)-sl/2+3,12,b.label,b.col||MUT,'start',10)});
+  if(!o.noAxis){const st=Math.max(1,Math.ceil((mx-mn)/4));for(let v=Math.ceil(mn/st)*st;v<=mx;v+=st)s+=`<line x1="0" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#eceff1"/><text x="${W-pr+4}" y="${y(v)+4}" font-size="9.5" fill="#666" style="font-family:Helvetica,Arial,sans-serif">${v}</text>`}
+  B.forEach(b=>{s+=`<rect x="${x(b.i1)-sl/2}" y="${y(b.p2)}" width="${(b.i2-b.i1+1)*sl}" height="${Math.abs(y(b.p1)-y(b.p2))}" fill="${b.fill||'none'}" stroke="${b.col||MUT}" stroke-width="1.3"/>`;if(b.label)s+=txt(x(b.i1)-sl/2+3,y(b.p2)-3,b.label,b.col||MUT,'start',10)});
+  L.forEach(l=>{s+=`<line x1="${l.i1==null?0:x(l.i1)}" x2="${W-pr}" y1="${y(l.p)}" y2="${y(l.p)}" stroke="${l.color||ACC}" stroke-width="1.5" stroke-dasharray="6 4"/>`+txt(l.right?W-pr-2:pl,y(l.p)-4,l.label,l.color||ACC,l.right?'end':'start')});
+  c.forEach((k,i)=>{const col=k.c>=k.o?UPc:DNc,top=y(Math.max(k.o,k.c)),h=Math.max(2,Math.abs(y(k.o)-y(k.c)));
+    s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="1.7"/><rect x="${x(i)-bw/2}" y="${top}" width="${bw}" height="${h}" fill="${col}"/>`});
+  T.forEach(t=>{const k=c[t.i];if(!k)return;let yy=t.pos==='top'?y(k.h)-6:y(k.l)+14;yy=Math.max(11,Math.min(H-3,yy));const tw=t.text.length*5.8;let xx=x(t.i),an='middle';if(xx+tw/2>W-3){xx=W-3;an='end'}else if(xx-tw/2<3){xx=3;an='start'}s+=txt(xx,yy,t.text,t.color||'#211c16',an)});
+  return s+'</svg>';
+}
+const flipC=a=>a.map(k=>({o:200-k.o,c:200-k.c,h:200-k.l,l:200-k.h}));
+function dchart(c,o,d){
+  if(d!=='bear')return chart(c,o);
+  return chart(flipC(c),{...o,
+    lines:(o.lines||[]).map(l=>({...l,p:200-l.p,label:l.bear||l.label})),
+    boxes:(o.boxes||[]).map(b=>({...b,p1:200-b.p2,p2:200-b.p1,label:b.bear||b.label})),
+    tags:(o.tags||[]).map(t=>({...t,pos:t.pos==='top'?'bottom':'top',text:t.bear||t.text}))});
+}
+
+/* ============ sample candle sets ============ */
+const A=[{o:97,h:99,l:96.5,c:98.5},{o:98.5,h:100.6,l:98,c:100},{o:100,h:100.4,l:96.8,c:97.2},{o:97.2,h:97.6,l:94,c:94.5},{o:94.5,h:95,l:91,c:91.8},{o:91.8,h:92.5,l:89.5,c:90.2},{o:90.2,h:93,l:89.8,c:92.6}];
+const M=[{o:100,h:101,l:99,c:100.5},{o:100.5,h:101.2,l:99.4,c:99.8},{o:99.8,h:101,l:99,c:100.6},{o:100.6,h:101,l:99.2,c:99.6},{o:99.6,h:99.8,l:96.5,c:97.2},{o:97.2,h:99.5,l:97,c:99.3},{o:99.3,h:99.6,l:98,c:98.4},{o:98.4,h:103,l:98.2,c:102.5},{o:102.5,h:106,l:102,c:105.5}];
+
+/* ============ small visuals ============ */
+function timeline(wins,marks,h=120){
+  const hx=t=>30+((t-20+24)%24)*(300/20);
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 ${h}" role="img" aria-label="session timeline">`;
+  s+=`<line x1="30" x2="330" y1="${h-26}" y2="${h-26}" stroke="#211c16"/>`;
+  [20,22,0,2,4,6,8,10,12,14,16].forEach(t=>{s+=`<line x1="${hx(t)}" x2="${hx(t)}" y1="${h-30}" y2="${h-22}" stroke="#211c16"/><text x="${hx(t)}" y="${h-10}" font-size="9" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">${String(t).padStart(2,'0')}</text>`});
+  wins.forEach(w=>{s+=`<rect x="${hx(w.a)}" y="${w.y}" width="${hx(w.b)-hx(w.a)}" height="18" fill="${w.col}"/><text x="${(hx(w.a)+hx(w.b))/2}" y="${w.y+13}" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">${esc(w.t)}</text>`});
+  (marks||[]).forEach(m=>{s+=`<line x1="${hx(m.a)}" x2="${hx(m.a)}" y1="${m.y1}" y2="${h-26}" stroke="${m.col}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${hx(m.a)+(m.dx||0)}" y="${m.y1-3}" font-size="9.5" font-weight="700" fill="${m.col}" text-anchor="${m.anc||'middle'}" style="font-family:Helvetica,Arial,sans-serif">${esc(m.t)}</text>`});
+  return s+'</svg>';
+}
+const SESS=[{a:20,b:24,y:6,col:'#7a705f',t:'Asia'},{a:2,b:5,y:6,col:'#9b4a3a',t:'London'}];
+const boxes=(items,hl)=>`<div style="display:flex;flex-direction:column;gap:6px;padding:10px;font:700 13px Helvetica,Arial,sans-serif">${items.map((t,i)=>`<div style="border:1.5px solid ${i===hl?ACC:'#211c16'};background:${i===hl?'#f9e3d6':'#faf6ec'};padding:7px 9px">${t}${i<items.length-1?'<div style="text-align:center;color:#7a705f;margin:5px 0 -6px">↓</div>':''}</div>`).join('')}</div>`;
+
+const SAME=["A · Same as the PDF","B · Different (write it)"];
+
+/* --- tiny drawing helpers --- */
+const ops=arr=>`<div class="ops">${arr.map(o=>`<div class="op"><div class="oh"><span class="ol">${esc(o.l)}</span>${esc(o.h||'')}</div><div class="ob">${o.b}</div>${o.t?`<div class="ot">${esc(o.t)}</div>`:''}</div>`).join('')}</div>`;
+const mc=(c,o,d)=>dchart(c,{w:170,h:125,noAxis:1,...o},d);
+const svgw=(w,h,inner,al='diagram')=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${al}">${inner}</svg>`;
+const tx=(x,y,s,col='#211c16',a='middle',sz=10,w=700)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" style="font-family:Helvetica,Arial,sans-serif">${esc(s)}</text>`;
+const flow=(rows,hl)=>`<div style="display:flex;flex-direction:column;gap:2px;width:100%;font:700 12px Helvetica,Arial,sans-serif">${rows.map((t,i)=>`<div style="border:1.5px solid ${i===hl?ACC:'#7a705f'};background:${i===hl?'#f9e3d6':'#faf6ec'};padding:5px 7px;text-align:center">${esc(t)}</div>${i<rows.length-1?'<div style="text-align:center;color:#7a705f;line-height:10px">↓</div>':''}`).join('')}</div>`;
+const card=(t,sub,col)=>`<div style="text-align:center;font:700 13px Helvetica,Arial,sans-serif;color:${col||'#211c16'};padding:8px 4px">${t}${sub?`<div style="font-weight:400;font-size:11px;color:#5b5243;margin-top:3px">${sub}</div>`:''}</div>`;
+const FILL=[{o:103,h:104,l:101.5,c:102},{o:102,h:102.5,l:99.5,c:100}];
+const C1k={o:99,h:100,l:90,c:91},C2k={o:91,h:96.5,l:87,c:96},C3k={o:96,h:103,l:95.5,c:102};
+const tent=n=>{const a=[];for(let i=-n;i<=n;i++){const h=100-Math.abs(i)*1.4+(i===0?1.5:0);a.push({o:h-1.2,c:h-.2,h:h+.4,l:h-1.8})}return a};
+
+/* ============ PART DATA ============ */
+const PARTS=[
+{k:'A',name:'A · Video checks',ns:"Video doesn't say",ts:true,
+ intro:`Watch the 3 videos and check what your PDF says. Pictures show each idea, drawn from the PDF's words, <b>not</b> from the videos. Tap the letter that matches the video. Add the video time if you like.`,
+ items:[
+ {id:'A1',t:'Daily candle 2 (C2)',say:`"price sweeps a previous high or low, then closes back through that level."`,plain:`<b>C1</b> sets a high and a low. <b>C2</b> pokes past one of them, then closes back on the other side. That is the daily bias.`,
+  pic:d=>dchart(FILL.concat([C1k,C2k]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2},{p:100,color:MUT,label:'C1 high',bear:'C1 low',i1:2}],tags:[{i:2,pos:'top',text:'C1'},{i:3,pos:'bottom',text:'C2: poke + close back',color:GOOD}]},d),
+  qs:[{id:'A1.1',q:"How far must C2 close back?",dir:1,
+       v:d=>ops([{l:'A',h:'Just back through',b:mc(FILL.concat([C1k,{o:91,h:94,l:87,c:91.5}]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2}],tags:[{i:3,pos:'bottom',text:'just past',color:GOOD}]},d)},{l:'B',h:'Deep inside C1',b:mc(FILL.concat([C1k,{o:91,h:97,l:87,c:96}]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2},{p:95,color:MUT,label:'middle',bear:'middle',i1:2}],tags:[{i:3,pos:'bottom',text:'past middle',color:GOOD}]},d)}]),
+       o:["A · Just back through the level","B · Further inside C1"]},
+      {id:'A1.2',q:"Is the bias set at C2, or do you wait for C3?",dir:1,
+       v:d=>ops([{l:'A',h:'C3 not needed',b:mc(FILL.concat([C1k,C2k]),{tags:[{i:3,pos:'bottom',text:'bias set ✓',color:GOOD}]},d)},{l:'B',h:'Wait for C3',b:mc(FILL.concat([C1k,C2k,C3k]),{tags:[{i:3,pos:'bottom',text:'C2',color:MUT},{i:4,pos:'top',text:'bias set ✓',color:GOOD}]},d)}]),
+       o:["A · Set at C2 (C3 not required)","B · Wait for C3"]},
+      {id:'A1.3',q:"Which candle is C1 when several came before?",dir:1,
+       v:d=>{const K=[{o:104,h:105,l:102.5,c:103},{o:103,h:103.5,l:100,c:100.8},{o:100.8,h:101.4,l:97.6,c:98.2},{o:98.2,h:100.8,l:98,c:100.2},{o:100.2,h:100.8,l:96.8,c:100.4}];
+        return ops([{l:'A',h:'Right before C2',b:mc(K,{lines:[{p:98,color:ACC,label:'C1 low',bear:'C1 high',i1:3}],tags:[{i:3,pos:'bottom',text:'C1',color:ACC},{i:4,pos:'bottom',text:'C2',color:GOOD}]},d)},{l:'B',h:'The swing candle',b:mc(K,{lines:[{p:97.6,color:ACC,label:'C1 low',bear:'C1 high',i1:2}],tags:[{i:2,pos:'bottom',text:'C1',color:ACC},{i:4,pos:'bottom',text:'C2',color:GOOD}]},d)}])},
+       o:["A · The candle right before C2","B · The candle that made the swing"]}]},
+ {id:'A2',t:'CISD: the line, and body or wick',say:`"Wait for price to close through that series." The PDF does not say where the line is, or body vs wick.`,plain:`<b>CISD</b> = price turns and closes back through the run of candles that pushed it the other way. We need to know <b>which line</b>, and whether a <b>wick</b> is enough.`,
+  pic:d=>dchart(A.concat([{o:92.6,h:98.5,l:92.2,c:97.6},{o:97.6,h:103,l:97.2,c:102.2},{o:102.2,h:104,l:98.5,c:99}]),{h:215,lines:[{p:100,color:ACC,label:'A: FIRST candle open',i1:2},{p:94.5,color:PUR,label:'B: LAST candle open',i1:2}],tags:[{i:7,pos:'top',text:'8',color:PUR},{i:8,pos:'top',text:'9',color:GOOD},{i:9,pos:'top',text:'10',color:BAD}],aria:'CISD with two possible lines and three candidates'},d),
+  after:`<div class="note"><b style="color:#6a3fb5">8</b> closes past B, short of A &nbsp; <b style="color:#0e8896">9</b> body closes past A &nbsp; <b style="color:#c0392b">10</b> wick past A, closes back</div>`,
+  qs:[{id:'A2.1',q:"Where is the line drawn: A (orange), B (purple), or elsewhere?",o:["A · First candle's open (orange)","B · Last candle's open (purple)","C · Elsewhere (write it)"]},
+      {id:'A2.2',q:"Which numbered candles count as a CISD? (8 only if line B. 10 only if a wick counts.)",o:["8","9","10"],m:1},
+      {id:'A2.3',q:"Must the candle CLOSE through the line, or is a wick enough?",dir:1,
+       v:d=>{const S=[A[2],A[3],A[4],A[5],A[6]];return ops([{l:'A',h:'Body must close',b:mc(S.concat([{o:92.6,h:103,l:92.2,c:102.3}]),{lines:[{p:100,color:ACC,label:'line',i1:0}],tags:[{i:5,pos:'top',text:'closes past',color:GOOD}]},d)},{l:'B',h:'Wick is enough',b:mc(S.concat([{o:92.6,h:102.5,l:92.2,c:98.5}]),{lines:[{p:100,color:ACC,label:'line',i1:0}],tags:[{i:5,pos:'top',text:'wick only',color:BAD}]},d)}])},
+       o:["A · Body must close through","B · A wick is enough"]}]},
+ {id:'A3',t:'Hourly CISD must match the daily bias',say:`"A bullish daily C2 needs a bullish hourly CISD; a bearish daily C2 needs a bearish one."`,plain:`Step 2 of the routine: the 1-hour chart must agree with the daily chart before you go on.`,neutral:1,
+  pic:()=>`<table class="t"><tr><th>Daily</th><th>Confirm on</th><th>Then</th></tr><tr><td class="up">Bullish C2</td><td>1h bullish CISD</td><td>4h→15m or 1h→5m</td></tr><tr><td class="dn">Bearish C2</td><td>1h bearish CISD</td><td>4h→15m or 1h→5m</td></tr><tr><td colspan="3">Mismatch: no trade</td></tr></table>`,
+  qs:[{id:'A3.1',q:"Which chart confirms the bias?",
+       v:()=>ops([{l:'A',h:'Always the 1h',b:flow(['Daily C2','1h CISD','15m / 5m entry'],1)},{l:'B',h:'The setup chart',b:flow(['Daily C2','4h or 1h CISD','15m / 5m entry'],1)}]),
+       o:["A · Always the 1h","B · The setup timeframe (4h / 1h)"]},
+      {id:'A3.2',q:"The daily says UP but the 1h CISD says DOWN. What happens?",
+       v:()=>ops([{l:'A',h:'No trade',b:flow(['Daily ▲','1h ▼ disagrees','NO TRADE today'],2)},{l:'B',h:'Wait',b:flow(['Daily ▲','1h ▼ disagrees','Wait for 1h ▲, then trade'],2)}]),
+       o:["A · No trade","B · Wait until they agree","C · Other (write it)"]},
+      {id:'A3.3',q:"When must the CISD be in?",
+       v:()=>ops([{l:'A',h:'Before 08:30',b:svgw(360,85,timeline([{a:8.5,b:12,y:6,col:GOOD,t:'NY AM'}],[{a:7,y1:40,col:ACC,t:'CISD in'}],85).replace(/^<svg[^>]*>|<\/svg>$/g,''))},{l:'B',h:'During New York',b:svgw(360,85,timeline([{a:8.5,b:12,y:6,col:GOOD,t:'NY AM'}],[{a:9.5,y1:40,col:ACC,t:'CISD in'}],85).replace(/^<svg[^>]*>|<\/svg>$/g,''))}]),
+       o:["A · Before 08:30","B · Can form during New York"]}]},
+ {id:'A4',t:'Pick the New York setup from what London did',say:`Four-row table: London's behaviour decides the setup.`,plain:`London (02:00-05:00) is the warm-up. What it did tells you how to trade New York.`,neutral:1,
+  pic:()=>`<table class="t"><tr><th>London did</th><th>Setup</th></tr><tr><td>Swept a high/low, made the daily wick, CISD confirmed</td><td>1 Continuation</td></tr><tr><td>Did not reach a key level</td><td>2 Reversal</td></tr><tr><td>Consolidated, no clear high/low</td><td>3 Manipulation</td></tr><tr><td>Formed both reversal and expansion</td><td>Skip the day</td></tr></table>`,
+  qs:[{id:'A4.1',q:"Do the videos use these same London conditions?",o:SAME},
+      {id:'A4.2',q:`The "skip the day" rule: is it in a video, or only in the PDF?`,dir:1,
+       v:d=>ops([{l:'?',h:'London did BOTH',b:mc([{o:101,h:101.6,l:100,c:100.4},{o:100.4,h:100.9,l:97.8,c:98.4},{o:98.4,h:100.6,l:98.2,c:100.3},{o:100.3,h:105.4,l:100,c:105}],{tags:[{i:1,pos:'bottom',text:'reversal',color:BAD},{i:3,pos:'top',text:'expansion',color:GOOD}]},d),t:'→ skip the day (PDF)'}]),
+       o:["A · It is in a video","B · Only in the PDF"]},
+      {id:'A4.3',q:"Do the videos add any setup or filter the PDF leaves out?",v:()=>card('e.g. a 4th setup, a time filter, a news filter','Anything extra?'),o:["A · None","B · Yes (write it)"]}]},
+ {id:'A5',t:'Sessions and trading window (EST)',say:`Trade 08:30-12:00. But the PDF's own killzone chart marks New York AM indices as 08:30-11:00.`,plain:`Which hours do you actually trade? The PDF gives two different end times.`,neutral:1,
+  pic:()=>timeline(SESS.concat([{a:8.5,b:12,y:6,col:GOOD,t:'NY AM'}]),[{a:11,y1:48,col:BAD,t:'11:00 (PDF chart)'},{a:8.5,y1:70,col:ACC,t:'08:30',anc:'end',dx:-2},{a:9.5,y1:84,col:ACC,t:'09:30'},{a:10,y1:70,col:ACC,t:'10:00',anc:'start',dx:2}]),
+  qs:[{id:'A5.1',q:"What window does the instructor trade New York in?",o:["A · Until 11:00","B · Until 12:00","C · Other (write it)"]},
+      {id:'A5.2',q:"Are 08:30, 09:30 and 10:00 the key times (orange dots)?",o:["A · Yes","B · Different times (write them)"]},
+      {id:'A5.3',q:"Which London window does the video read (red bar)?",o:["A · 02:00 to 05:00","B · Different (write it)"]}]},
+ {id:'A6',t:'NY Manipulation setup',say:`London consolidates. NY sweeps the range low (08:30/09:30), CISD, enter at order block or FVG, stop beyond the sweep, target previous day high or a liquidity pool.`,plain:`London goes sideways. New York first fakes a move (the sweep), then goes the real way.`,
+  pic:d=>dchart(M,{h:215,lines:[{p:99,color:MUT,label:'London range low',bear:'London range high',i1:0},{p:96.5,color:BAD,label:'stop (beyond sweep)',i1:3},{p:106,color:GOOD,label:'target PDH',bear:'target PDL',i1:4,right:1}],tags:[{i:4,pos:'bottom',text:'sweep',color:BAD},{i:7,pos:'top',text:'CISD',color:GOOD},{i:6,pos:'bottom',text:'entry',color:ACC}]},d),
+  qs:[{id:'A6.1',q:"Where is the entry: the order block, the fair value gap, or either?",dir:1,
+       v:d=>{const K=[{o:99,h:99.4,l:98,c:98.4},{o:98.4,h:102.2,l:98.2,c:101.8},{o:101.8,h:103,l:100.6,c:102.6},{o:102.6,h:102.8,l:99.6,c:100.2}];
+        return ops([{l:'A',h:'Order block',b:mc(K,{boxes:[{i1:0,i2:3,p1:98,p2:99.4,fill:'rgba(196,80,27,.18)',col:ACC,label:'OB',bear:'OB'}],tags:[{i:3,pos:'bottom',text:'entry here',color:ACC}]},d),t:'last opposite candle'},{l:'B',h:'Fair value gap',b:mc(K,{boxes:[{i1:0,i2:3,p1:99.4,p2:100.6,fill:'rgba(14,136,150,.2)',col:GOOD,label:'FVG',bear:'FVG'}],tags:[{i:3,pos:'bottom',text:'entry here',color:ACC}]},d),t:'the gap left behind'}])},
+       o:["A · Order block","B · Fair value gap","C · Either"]},
+      {id:'A6.2',q:"The PDF lists 3 extras. Are they optional, or part of the rules?",
+       v:()=>ops([{l:'SMT',h:'twin charts',b:svgw(170,90,`<polyline points="8,50 40,30 70,60 100,35 130,70 162,62" fill="none" stroke="${UPc}" stroke-width="2"/><polyline points="8,58 40,40 70,66 100,44 130,52 162,40" fill="none" stroke="${DNc}" stroke-width="2"/>${tx(130,86,'one makes a lower low,',MUT,'middle',9)}${tx(130,97,'its twin does not',MUT,'middle',9)}`)},{l:'SD',h:'projections',b:svgw(170,90,`<rect x="10" y="62" width="60" height="22" fill="rgba(122,112,95,.2)" stroke="#7a705f"/>${[[48,'2.0'],[36,'2.5'],[22,'4.0'],[10,'4.5']].map(([y,l])=>`<line x1="10" x2="160" y1="${y}" y2="${y}" stroke="${ACC}" stroke-dasharray="4 3"/>${tx(158,y-2,l,ACC,'end',9)}`).join('')}${tx(40,76,'range',MUT,'middle',9)}`)},{l:'PO3',h:'4H power of three',b:svgw(170,90,`<polyline points="8,48 30,44 52,50 74,46 92,70 112,36 160,12" fill="none" stroke="#211c16" stroke-width="2"/>${tx(30,64,'accumulate',MUT,'middle',9)}${tx(92,86,'manipulate',BAD,'middle',9)}${tx(140,30,'distribute',GOOD,'middle',9)}`)}]),
+       o:["A · Optional extras","B · Part of the rules"]}]},
+ {id:'A7',t:'Timeframe pairs and the protected swing',say:`4h candle 2 → execute on 15m. 1h candle 2 → execute on 5m. Enter from a protected swing (FVG, POI or continuation swing point); invalidation beyond it.`,plain:`Look at the big chart for the idea, then zoom in to the small chart to enter.`,neutral:1,
+  pic:()=>`<table class="t"><tr><th>Setup timeframe</th><th>Entry timeframe</th></tr><tr><td>4h (candle 2 closure)</td><td>15m</td></tr><tr><td>1h (candle 2 closure)</td><td>5m</td></tr></table>`,
+  qs:[{id:'A7.1',q:"Are the pairs exactly 4h→15m and 1h→5m?",o:SAME},
+      {id:'A7.2',q:`Which of these is the "protected swing"? (numbers are only candidates, not definitions)`,dir:1,
+       v:d=>dchart(M.slice(3),{h:215,w:340,lines:[{p:96.5,color:ACC,label:'1 the sweep low',bear:'1 the sweep high',i1:0},{p:98,color:PUR,label:'2 higher low after CISD',bear:'2 lower high after CISD',i1:1},{p:99.3,color:GOOD,label:'3 bottom of entry zone',bear:'3 top of entry zone',i1:2,right:1}],tags:[{i:1,pos:'bottom',text:'sweep',color:BAD},{i:4,pos:'top',text:'CISD',color:GOOD}],aria:'candidates for the protected swing'},d),
+       o:["1 · The sweep low","2 · The higher low after the CISD","3 · The bottom of the entry zone","D · Explained differently (write it)"]},
+      {id:'A7.3',q:"Where does the stop go?",dir:1,
+       v:d=>dchart(M.slice(3),{h:215,w:340,lines:[{p:96,color:BAD,label:'1 beyond the sweep',bear:'1 beyond the sweep',i1:0},{p:97.6,color:PUR,label:'2 beyond the protected swing',bear:'2 beyond the protected swing',i1:1},{p:98.9,color:ACC,label:'3 beyond the CISD level',bear:'3 beyond the CISD level',i1:2,right:1}],tags:[{i:1,pos:'bottom',text:'sweep',color:BAD},{i:4,pos:'top',text:'CISD',color:GOOD}],aria:'three stop positions'},d),
+       o:["1 · Beyond the sweep","2 · Beyond the protected swing","3 · Beyond the CISD level"]}]}
+ ]},
+{k:'B',name:'B · PDF gaps',ns:'Not sure yet',
+ intro:`Things the PDF does not explain. Answer from your own trading, or from what the videos show. "Not sure yet" is a fine answer: we work it out together.`,
+ items:[
+ {id:'B1',t:'Which daily candle gives the bias?',plain:`The day is not finished while you trade New York. So is the bias taken from <b>yesterday's finished</b> candle, or from <b>today's</b> candle that is still forming? And when does a "day" start?`,neutral:1,
+  pic:()=>{const s=(x,o,h,l,c,dash)=>{const col=c>=o?UPc:DNc;const top=Math.min(o,c),hh=Math.abs(o-c);return `<line x1="${x}" x2="${x}" y1="${h}" y2="${l}" stroke="${col}" stroke-width="2"/><rect x="${x-14}" y="${top}" width="28" height="${hh}" fill="${dash?'none':col}" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="4 3"':''}/>`};
+   return svgw(360,215,`${tx(10,16,'Daily chart','#211c16','start',11)}${s(60,110,90,40,100)}${s(130,100,95,40,60)}${s(200,60,110,45,30)}${s(270,35,70,10,25,1)}${tx(60,130,'day -2',MUT,'middle')}${tx(200,130,'A: yesterday (finished)',GOOD)}${tx(285,150,'B: today (forming)',ACC)}<line x1="30" x2="330" y1="178" y2="178" stroke="#211c16"/><rect x="30" y="165" width="300" height="9" fill="#eadfca"/><line x1="30" x2="30" y1="160" y2="182" stroke="${ACC}" stroke-width="2"/><line x1="190" x2="190" y1="160" y2="182" stroke="${BAD}" stroke-width="2"/>${tx(30,196,'17:00 NY','#211c16','start')}${tx(190,196,'00:00 NY (midnight)')}${tx(330,196,'17:00 next day','#211c16','end')}${tx(180,210,'two ways a "day" can start',MUT,'middle',9,400)}`)},
+  qs:[{id:'B1.1',q:"Where does the bias come from?",o:["A · Yesterday's finished C2 (today should continue)","B · Today's forming candle","C · It depends on the day"]},
+      {id:'B1.2',q:"When does your trading day start?",o:["17:00 New York (orange line)","00:00 New York, midnight (red line)","Other (write it)"]}]},
+ {id:'B2',t:'Which swing does the hourly CISD use?',plain:`The PDF says "find the swing high or low". There are many swings on a chart. Which one do you measure from?`,
+  pic:d=>dchart(A.concat([{o:92.6,h:94,l:92,c:93.4},{o:93.4,h:95.5,l:93,c:95}]),{h:210,tags:[{i:1,pos:'top',text:'3',color:ACC},{i:5,pos:'bottom',text:'1',color:ACC},{i:8,pos:'top',text:'2',color:ACC}],aria:'three candidate swings'},d),
+  after:`<div class="note"><b>1</b> the swing where the daily sweep happened &nbsp; <b>2</b> the newest small swing &nbsp; <b>3</b> an older bigger swing</div>`,
+  qs:[{id:'B2.1',q:"Which swing do you measure the hourly CISD from?",o:["1 · The swing at the daily sweep","2 · The newest swing on the 1h","3 · An older, bigger swing","4 · I pick by eye"]}]},
+ {id:'B3',t:'The CISD that triggers the entry',plain:`There are <b>two</b> different CISDs. One <b>confirms the bias</b> (on the 1h, question A3). One <b>triggers the entry</b> in Setups 2 and 3 ("wait for a CISD"). This question is only about the entry one.`,neutral:1,
+  qs:[{id:'B3.1',q:"On which chart is the entry-trigger CISD?",
+       v:()=>ops([{l:'A',h:'Entry chart',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],3)},{l:'B',h:'The 1h',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],1)},{l:'C',h:'Setup chart',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],2)}]),
+       o:["A · The entry chart (15m / 5m)","B · The 1h","C · The setup chart (4h / 1h)"]}]},
+ {id:'B4',t:'Where do you exit, and how often do you trade?',plain:`Only Setup 3 has a target. Setups 1 and 2 have none. There is also no rule for risk per trade, moving the stop, or what happens after a stop-out.`,neutral:1,
+  pic:()=>svgw(360,185,`<g font-size="11" font-weight="700" style="font-family:Helvetica,Arial,sans-serif"><line x1="20" x2="340" y1="30" y2="30" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,25,'T1: previous day high',GOOD,'start',11)}<line x1="20" x2="340" y1="62" y2="62" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,57,'T2: next liquidity pool / swing',GOOD,'start',11)}<line x1="20" x2="340" y1="94" y2="94" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,89,'T3: fixed reward, e.g. 2x the risk',GOOD,'start',11)}<rect x="200" y="112" width="140" height="34" fill="#fbe7b8" stroke="${ACC}"/>${tx(270,133,'ENTRY ZONE',ACC,'middle',11)}<line x1="20" x2="340" y1="166" y2="166" stroke="${BAD}" stroke-width="1.6"/>${tx(24,161,'STOP',BAD,'start',11)}</g>`),
+  qs:[{id:'B4.1',q:"Target for Setups 1 and 2 (the PDF gives none)?",o:["T1 · Previous day high / low","T2 · Nearest liquidity or swing","T3 · Fixed reward (e.g. 2x risk)","Other (write it)"]},
+      {id:'B4.2',q:"After price moves in your favour, do you move the stop?",dir:1,
+       v:d=>{const E=[{o:100,h:100.6,l:99.2,c:99.8},{o:99.8,h:101.8,l:99.6,c:101.5},{o:101.5,h:103,l:101,c:102.8},{o:102.8,h:104.4,l:102.4,c:104}];
+        return ops([{l:'A',h:'Move to break-even',b:mc(E,{lines:[{p:100,color:GOOD,label:'stop moved to entry',bear:'stop moved to entry',i1:1}]},d)},{l:'B',h:'All in, all out',b:mc(E,{lines:[{p:98.2,color:BAD,label:'stop stays',bear:'stop stays',i1:0},{p:100,color:MUT,label:'entry',bear:'entry',i1:0}]},d)}])},
+       o:["A · Yes, move it (write the rule)","B · No: all in, all out"]},
+      {id:'B4.3',q:"How much of the account do you risk per trade? (write a number)",v:()=>card('e.g. 1% of a 10,000 account','= 100 lost if the stop is hit'),o:[]},
+      {id:'B4.4',q:"After a stop-out, what can you do the same day?",
+       v:()=>ops([{l:'A',h:'One and done',b:flow(['Trade 1 stopped ✗','Done for the day'],1)},{l:'B',h:'Second attempt',b:flow(['Trade 1 stopped ✗','Look for a second setup'],1)},{l:'C',h:'Re-enter',b:flow(['Trade 1 stopped ✗','Price returns to the zone','Enter again'],2)}]),
+       o:["A · One trade per day, done","B · A second attempt is allowed","C · Re-entry on the same setup"]}]},
+ {id:'B5',t:'Which instrument and window is yours?',plain:`The PDF's window is the "indices" one. The killzone picture also shows a separate forex New York window. Your screenshot is gold (XAUUSD).`,neutral:1,
+  pic:()=>timeline(SESS.concat([{a:8.5,b:11,y:6,col:GOOD,t:'Indices'},{a:7,b:10,y:28,col:'#b58a1f',t:'Forex NY'},{a:8.5,b:12,y:50,col:ACC,t:'PDF text'}]),[],110),
+  qs:[{id:'B5.1',q:"What do you trade? (tick all)",m:1,v:()=>ops([{l:'1',h:'Gold',b:card('XAUUSD','gold')},{l:'2',h:'Indices',b:card('NQ / ES','stock indices')},{l:'3',h:'Forex',b:card('EURUSD …','currency pairs')}]),o:["1 · Gold (XAUUSD)","2 · Indices (NQ / ES)","3 · Forex pairs"]},
+      {id:'B5.2',q:"Which New York window do you use for your instrument?",o:["A · 08:30 to 11:00 (green bar)","B · 08:30 to 12:00 (orange bar)","C · 07:00 to 10:00 (gold bar)","D · Other (write it)"]}]},
+ {id:'B6',t:'What counts as a "key level"?',plain:`Setup 2 says London "did not reach a significant PD array or higher timeframe key level". A PD array is a price area where traders expect a reaction. Which of these count for you?`,
+  pic:d=>dchart([{o:98,h:99,l:96,c:96.5},{o:96.5,h:97.5,l:94.5,c:95},{o:95,h:97,l:94,c:96.5},{o:96.5,h:99,l:96,c:98.6},{o:98.6,h:101,l:98,c:100.4},{o:100.4,h:101.5,l:99,c:99.6},{o:99.6,h:100.2,l:97.5,c:98}],{h:225,lines:[{p:101.5,color:ACC,label:'1 previous day high',bear:'1 previous day low',i1:0},{p:94,color:ACC,label:'2 previous day low',bear:'2 previous day high',i1:0},{p:99.2,color:PUR,label:'3 equal highs',bear:'3 equal lows',i1:0},{p:104,color:MUT,label:'4 weekly high',bear:'4 weekly low',i1:0},{p:102.8,color:GOOD,label:'7 Asia/London high',bear:'7 Asia/London low',i1:0}],boxes:[{i1:3,i2:6,p1:97.3,p2:98.3,fill:'rgba(14,136,150,.15)',col:GOOD,label:'5 fair value gap',bear:'5 fair value gap'},{i1:1,i2:2,p1:94.4,p2:95.4,fill:'rgba(196,80,27,.15)',col:ACC,label:'6 order block',bear:'6 order block'}],aria:'candidate key levels'},d),
+  qs:[{id:'B6.1',q:"Which of these count as a key level? (tick all)",m:1,o:["1 · Previous day high / low","2 · Previous week high / low (4)","3 · Equal highs / lows","5 · Fair value gap on 4h / daily","6 · Order block on a higher timeframe","7 · Asia / London high or low"]}]},
+ {id:'B7',t:'What counts as "expansion"?',plain:`Skip the day if London formed both the reversal and the expansion ("the daily range is likely done"). What is "expansion"? (This is the same skip rule as A4.2.)`,
+  pic:d=>dchart([{o:101,h:101.6,l:100,c:100.4},{o:100.4,h:100.9,l:97.8,c:98.4},{o:98.4,h:100.6,l:98.2,c:100.3},{o:100.3,h:105.4,l:100,c:105},{o:105,h:108,l:104.6,c:107.6}],{h:200,tags:[{i:1,pos:'bottom',text:'reversal',color:BAD},{i:3,pos:'top',text:'expansion?',color:GOOD},{i:4,pos:'top',text:'huge?',color:GOOD}],aria:'reversal and expansion'},d),
+  qs:[{id:'B7.1',q:"What does expansion mean to you?",o:["A · London already moved most of a normal day's range","B · A strong move away from the reversal point","C · Other (write it)"]},
+      {id:'B7.2',q:"Do you measure it with a number, or by eye?",v:()=>svgw(340,70,`<rect x="10" y="24" width="320" height="18" fill="#eadfca" stroke="#211c16"/><rect x="10" y="24" width="224" height="18" fill="rgba(196,80,27,.35)"/><line x1="234" x2="234" y1="16" y2="50" stroke="${ACC}" stroke-width="2"/>${tx(234,12,'e.g. 70% of the usual range',ACC,'middle',11)}${tx(10,62,'0%','#211c16','start',10)}${tx(330,62,'100% = a normal day','#211c16','end',10)}`),o:["A · By eye","B · A number (write it)"]}]},
+ {id:'B9',t:'Clock time: does it change in summer?',plain:`New York clocks change in March and November. 08:30 in New York is a different time on a UTC clock in winter and summer.`,neutral:1,
+  pic:()=>svgw(360,110,`<g>${tx(10,22,'Winter','#211c16','start',11)}<rect x="70" y="8" width="270" height="20" fill="#eadfca"/>${tx(76,22,'08:30 NY',ACC,'start',11)}${tx(200,22,'= 13:30 UTC','#211c16','start',11)}${tx(10,62,'Summer','#211c16','start',11)}<rect x="70" y="48" width="270" height="20" fill="#eadfca"/>${tx(76,62,'08:30 NY',ACC,'start',11)}${tx(200,62,'= 12:30 UTC','#211c16','start',11)}${tx(10,98,'Same New York clock time, different UTC time.',MUT,'start',10,400)}</g>`),
+  qs:[{id:'B9.1',q:"The times in the routine (08:30, 09:30, 10:00) are:",o:["A · Always New York clock time","B · Fixed UTC times"]}]},
+ {id:'B10',t:'Words the PDF never explains',plain:`Order block, fair value gap, SMT, power of three and standard deviations are used but never defined. Below are the common textbook shapes. <b>Please confirm they match yours.</b> (The "protected swing" is in A7.)`,
+  pic:d=>`<div class="pics" style="margin:0;padding:6px">`+[dchart([{o:100,h:100.6,l:99.8,c:100.4},{o:100.4,h:103,l:100.2,c:102.8},{o:102.8,h:103.6,l:101.6,c:103.2}],{h:170,noAxis:1,boxes:[{i1:0,i2:2,p1:100.6,p2:101.6,fill:'rgba(14,136,150,.2)',col:GOOD,label:'gap',bear:'gap'}],tags:[{i:1,pos:'top',text:'big candle',color:MUT}],aria:'fair value gap'},d),dchart([{o:101.5,h:102,l:100,c:100.6},{o:100.6,h:101.4,l:99.4,c:99.8},{o:99.8,h:103.8,l:99.6,c:103.4},{o:103.4,h:105,l:103,c:104.6}],{h:170,noAxis:1,boxes:[{i1:1,i2:1,p1:99.4,p2:101.4,fill:'rgba(196,80,27,.15)',col:ACC,label:'OB',bear:'OB'}],tags:[{i:2,pos:'top',text:'strong move',color:MUT}],aria:'order block'},d)].join('')+`</div>`,
+  after:`<div class="note"><b>Fair value gap:</b> a hole between candle 1's high and candle 3's low, left by a big candle in the middle. <b>Order block:</b> the last opposite candle before a strong move.</div>`,
+  qs:[{id:'B10.1',q:"Is the left picture how you see a fair value gap?",o:["A · Yes","B · Not quite (write it)"]},
+      {id:'B10.2',q:"Is the right picture how you see an order block?",o:["A · Yes","B · Not quite (write it)"]},
+      {id:'B10.3',q:"Do you have a source you trust for SMT, power of three and standard deviations?",v:()=>card('e.g. a video title, a website, a course name'),o:[]}]}
+ ]},
+{k:'C',name:'C · Indicator',ns:'Not sure yet',
+ intro:`<b>Not building yet.</b> These answers become the rules of a future TradingView indicator that reads several timeframes and finds setups. Look at the mock-up first, then approve the safety rules, then answer the choices.`,
+ items:[
+ {id:'C0',t:'Mock-up: how it could look',plain:`<b>Layout only. Not real logic.</b> Move the slider to watch the indicator go through its steps. The orange step in the strip is where it is.`,custom:'mock'},
+ {id:'C1',t:'Safety rules: approve or change',plain:`These keep the indicator from crashing or lying in real time. They are proposals, not questions. Tap <b>Approve</b> or <b>Change it</b>.`,
+  qs:[{id:'P1',q:"Big-timeframe data comes only from finished candles. No peeking at one still forming.",
+       v:()=>ops([{l:'✗',h:'Peeking',b:svgw(170,110,`<line x1="85" x2="85" y1="14" y2="96" stroke="${UPc}" stroke-width="2"/><rect x="65" y="34" width="40" height="44" fill="none" stroke="${UPc}" stroke-width="2" stroke-dasharray="4 3"/>${tx(85,108,'4h candle still forming',BAD,'middle',9)}`)},{l:'✓',h:'Finished only',b:svgw(170,110,`<line x1="85" x2="85" y1="14" y2="96" stroke="${UPc}" stroke-width="2"/><rect x="65" y="34" width="40" height="44" fill="${UPc}"/>${tx(85,108,'4h candle closed',GOOD,'middle',9)}`)}]),
+       o:["Approve","Change it"]},
+      {id:'P2',q:"A signal on a closed candle never moves or disappears. (No repainting.)",v:()=>repaintHtml(),o:["Approve","Change it"]},
+      {id:'P3',q:"A fixed drawing budget: old boxes and lines are deleted so the chart stays light.",
+       v:()=>ops([{l:'✗',h:'No budget',b:svgw(170,90,[[8,10,60,30],[20,24,70,34],[40,16,80,30],[60,40,90,28],[30,52,60,26],[84,30,70,40],[100,8,56,24],[14,60,90,22]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="rgba(14,136,150,.12)" stroke="${GOOD}"/>`).join('')+tx(85,86,'boxes pile up',BAD,'middle',9))},{l:'✓',h:'Budget',b:svgw(170,90,`<rect x="90" y="24" width="64" height="30" fill="rgba(14,136,150,.2)" stroke="${GOOD}"/>${tx(85,86,'old ones removed',GOOD,'middle',9)}`)}]),o:["Approve","Change it"]},
+      {id:'P4',q:"Everything resets when a new day starts. Yesterday's setup cannot leak into today.",
+       v:()=>ops([{l:'↻',h:'Day reset',b:flow(['Day 1: setup armed','New day starts → RESET','Day 2: fresh start'],1)}]),o:["Approve","Change it"]},
+      {id:'P5',q:"It works once per finished candle, not on every price tick. Lighter and faster.",
+       v:()=>ops([{l:'✗',h:'Every tick',b:svgw(170,70,Array.from({length:40},(_,i)=>`<line x1="${8+i*4}" x2="${8+i*4}" y1="${12+(i*7)%22}" y2="${50-(i*5)%18}" stroke="${BAD}"/>`).join('')+tx(85,66,'works non-stop',BAD,'middle',9))},{l:'✓',h:'Once per candle',b:svgw(170,70,[30,80,130].map(x=>`<line x1="${x}" x2="${x}" y1="14" y2="48" stroke="${GOOD}" stroke-width="3"/>`).join('')+tx(85,66,'works at each close',GOOD,'middle',9))}]),o:["Approve","Change it"]},
+      {id:'P6',q:"If data is missing or odd (holiday, gaps), it shows NO SIGNAL. It never guesses.",
+       v:()=>ops([{l:'!',h:'Bad data',b:`<div style="width:100%">${mc([{o:100,h:101,l:99.5,c:100.6},{o:100.6,h:101.4,l:100,c:101}],{n:7},'bull')}<div style="text-align:center;margin-top:4px"><span class="state" style="background:#7a705f">NO SIGNAL: data missing</span></div></div>`}]),o:["Approve","Change it"]},
+      {id:'P7',q:"Every signal says why: which boxes passed and which failed. So we can find mistakes fast.",
+       v:()=>ops([{l:'?',h:'Explains itself',b:`<table class="t" style="font-size:12px"><tr><td class="ok">✔ Daily bias</td></tr><tr><td class="ok">✔ 1h CISD</td></tr><tr><td style="color:#c0392b;font-weight:700">✘ Sweep not seen</td></tr><tr><td><b>No signal</b>: sweep missing</td></tr></table>`}]),o:["Approve","Change it"]}]},
+ {id:'C2',t:'How strict should it be?',plain:`These choices change how often it speaks, and how sure it is.`,neutral:1,
+  qs:[{id:'I1',st:'Signals',q:"Show a faded preview while a candle is still forming?",
+       v:()=>ops([{l:'A',h:'Confirmed only',b:svgw(170,100,`<line x1="40" x2="40" y1="20" y2="76" stroke="${UPc}" stroke-width="2"/><rect x="28" y="34" width="24" height="30" fill="${UPc}"/>${tx(40,90,'✓ signal at close',GOOD,'middle',9)}${tx(120,52,'nothing before',MUT,'middle',9,400)}`)},{l:'B',h:'Faded preview',b:svgw(170,100,`<line x1="40" x2="40" y1="20" y2="76" stroke="${UPc}" stroke-width="2" opacity=".4"/><rect x="28" y="34" width="24" height="30" fill="none" stroke="${UPc}" stroke-dasharray="3 3" opacity=".6"/>${tx(40,90,'faded while forming',MUT,'middle',9)}<line x1="120" x2="120" y1="20" y2="76" stroke="${UPc}" stroke-width="2"/><rect x="108" y="34" width="24" height="30" fill="${UPc}"/>${tx(120,90,'solid at close',GOOD,'middle',9)}`)}]),
+       o:["A · Confirmed signals only (safe, one candle later)","B · Faded preview, solid when confirmed"]},
+      {id:'I2',st:'Setup',q:"Which timeframe pairs run?",
+       v:()=>ops([{l:'A',h:'One at a time',b:`<div style="width:100%;font:700 12px Helvetica,Arial,sans-serif"><div style="border:1.5px solid #211c16;padding:6px;text-align:center">Pair: 4h → 15m ▾</div><div style="color:#7a705f;font-weight:400;font-size:11px;text-align:center;margin-top:4px">you choose in settings</div></div>`},{l:'B',h:'Both together',b:`<div style="width:100%;font:700 12px Helvetica,Arial,sans-serif"><div style="border:1.5px solid #c4501b;background:#f9e3d6;padding:5px;margin-bottom:4px">4h → 15m ● ARMED</div><div style="border:1.5px solid #7a705f;padding:5px;color:#7a705f">1h → 5m ○ watching</div></div>`}]),
+       o:["A · One pair at a time (I choose in settings)","B · Both 4h→15m and 1h→5m together"]},
+      {id:'I3',st:'Setup',q:"How strict: all boxes or nothing, or a grade?",
+       v:()=>ops([{l:'A',h:'All or nothing',b:flow(['7 of 7 boxes ✔ → TRADE','6 of 7 boxes → NO TRADE'],0)},{l:'B',h:'Graded',b:`<table class="t" style="font-size:12px"><tr><td><b>A</b></td><td>7/7 + extras</td></tr><tr><td><b>B</b></td><td>7/7</td></tr><tr><td><b>C</b></td><td>6/7</td></tr></table>`},{l:'C',h:'All + info',b:flow(['7 of 7 boxes ✔ → TRADE','extras shown: SMT ✔ SD ✘'],1)}]),
+       o:["A · All boxes or nothing","B · Grade A / B / C (extras add points)","C · All boxes, extras shown as info only"]},
+      {id:'I4',st:'London read',q:"When London is unclear (could be two things), it should:",
+       v:()=>ops([{l:'A',h:'Say nothing',b:card('—','no label at all','#7a705f')},{l:'B',h:'Show UNCLEAR',b:card('<span class="state" style="background:#7a705f">UNCLEAR</span>','you decide')},{l:'C',h:'Best guess',b:card('Setup 3 (guess)','may be wrong','#c4501b')}]),
+       o:["A · Say nothing","B · Show UNCLEAR","C · Make its best guess"]}]},
+ {id:'C3',t:'Reading the chart like you do',plain:`The indicator needs numbers for things you do by eye.`,neutral:1,
+  qs:[{id:'I5',st:'Swings',q:"When you spot a swing high by eye, how many candles are lower on each side?",dir:1,
+       v:d=>ops([1,2,3,5].map((n,i)=>({l:String(n),h:n+' each side',b:mc(tent(n),{tags:[{i:n,pos:'top',text:'swing',color:ACC}]},d)}))),
+       o:["1","2","3","5","Depends on the timeframe (write it)"]},
+      {id:'I6',st:'Entry',q:"Do you ignore tiny fair value gaps?",dir:1,
+       v:d=>{const K=[{o:100,h:100.5,l:99.9,c:100.4},{o:100.4,h:101.6,l:100.3,c:101.4},{o:101.4,h:101.8,l:100.55,c:101.7},{o:101.7,h:102.2,l:101.5,c:102},{o:102,h:105.4,l:101.9,c:105.2},{o:105.2,h:105.9,l:104.4,c:105.7}];
+        const bx=(ig)=>[{i1:0,i2:2,p1:100.5,p2:100.55,fill:ig?'none':'rgba(14,136,150,.3)',col:ig?MUT:GOOD,label:ig?'tiny: ignored':'tiny: taken',bear:ig?'tiny: ignored':'tiny: taken'},{i1:3,i2:5,p1:102.2,p2:104.4,fill:'rgba(14,136,150,.2)',col:GOOD,label:'big gap',bear:'big gap'}];
+        return ops([{l:'A',h:'Take every gap',b:mc(K,{boxes:bx(false)},d)},{l:'B',h:'Ignore tiny ones',b:mc(K,{boxes:bx(true)},d)}])},
+       o:["A · No: take every gap","B · Ignore tiny ones (write how small)"]},
+      {id:'I7',st:'Entry',q:"When several entry zones overlap, which should it mark?",dir:1,
+       v:d=>{const K=[{o:97,h:98,l:96.6,c:97.8},{o:97.8,h:101,l:97.6,c:100.6},{o:100.6,h:102,l:100,c:101.8},{o:101.8,h:102.2,l:100.8,c:101.1}];
+        const z=(a,b,c,l)=>({i1:0,i2:3,p1:a,p2:b,fill:c,col:l});
+        return ops([{l:'A',h:'All of them',b:mc(K,{boxes:[z(97.6,98.4,'rgba(122,112,95,.2)',MUT),z(99,100,'rgba(14,136,150,.2)',GOOD),z(100,100.8,'rgba(196,80,27,.2)',ACC)]},d)},{l:'B',h:'The best one',b:mc(K,{boxes:[z(99,100,'rgba(14,136,150,.3)',GOOD)],tags:[{i:3,pos:'bottom',text:'best',color:GOOD}]},d)},{l:'C',h:'Closest to price',b:mc(K,{boxes:[z(100,100.8,'rgba(196,80,27,.3)',ACC)],tags:[{i:3,pos:'bottom',text:'closest',color:ACC}]},d)}])},
+       o:["A · All of them","B · The best one only","C · The one closest to price"]}]},
+ {id:'C4',t:'Alerts, screen and data',plain:`Practical choices so the indicator fits your phone and your account.`,neutral:1,
+  qs:[{id:'I8',st:'Alerts',q:"Which events should send a phone alert? (tick all)",m:1,
+       v:()=>`<div class="pic" style="padding:10px"><div style="max-width:260px;margin:auto;border:2px solid #211c16;border-radius:14px;padding:10px;font:12px Helvetica,Arial,sans-serif"><div style="font-weight:700">XAUUSD · Setup 3 armed</div><div style="color:#5b5243">London low swept. Waiting for CISD.</div><hr style="border:0;border-top:1px dotted #7a705f"><div style="font-weight:700">XAUUSD · CISD confirmed</div><div style="color:#5b5243">Entry zone marked.</div></div><div style="text-align:center;font-size:11px;color:#7a705f;margin-top:4px">example alerts on your phone</div></div>`,
+       o:["Daily bias set","1h confirmed","Setup armed (sweep seen)","Entry CISD confirmed","Price enters entry zone","Stop or target hit","Day skipped"]},
+      {id:'I9',st:'Display',q:"What should it draw on the chart? (tick all)",m:1,dir:0,
+       v:()=>chart(MC.slice(0,14),{w:360,h:230,n:14,bands:[{i1:0,i2:7,fill:'rgba(122,112,95,.10)',label:'1 London box',col:MUT},{i1:8,i2:13,fill:'rgba(196,80,27,.08)',label:'2 NY window',col:ACC}],boxes:[{i1:0,i2:7,p1:100.2,p2:103,fill:'none',col:MUT},{i1:11,i2:13,p1:99.8,p2:100.6,fill:'rgba(14,136,150,.25)',col:GOOD,label:'5 entry zone'}],lines:[{p:101,color:PUR,label:'4 CISD line',i1:8},{p:97,color:BAD,label:'6 stop',i1:11,right:1},{p:106,color:GOOD,label:'6 target',i1:11,right:1}],tags:[{i:9,pos:'bottom',text:'3 sweep',color:BAD},{i:13,pos:'bottom',text:'8 reward vs risk',color:ACC}],aria:'numbered chart drawings'})+`<div class="note">7 = a small status table (see C0)</div>`,
+       o:["1 · London box","2 · New York window shade","3 · Sweep marker","4 · CISD line","5 · Entry zone","6 · Stop and target","7 · Status table","8 · Reward vs risk number"]},
+      {id:'I10',st:'Display',q:"Where will you mostly use it?",
+       v:()=>ops([{l:'A',h:'Phone',b:`<div style="width:70px;border:2px solid #211c16;border-radius:10px;padding:6px;font:700 9px Helvetica,Arial,sans-serif;text-align:center">chart<br><span style="background:#eadfca;display:block;margin-top:4px;padding:3px">small table</span></div>`},{l:'B',h:'Desktop',b:`<div style="width:150px;border:2px solid #211c16;padding:6px;font:700 9px Helvetica,Arial,sans-serif;display:flex;gap:4px"><div style="flex:2;border:1px solid #7a705f;padding:10px 2px;text-align:center">big chart</div><div style="flex:1;background:#eadfca;text-align:center;padding:10px 2px">full table</div></div>`}]),
+       o:["A · Phone app","B · Desktop","C · Both"]},
+      {id:'I11',st:'Data',q:"Which TradingView plan do you have?",v:()=>card('Free · Essential · Plus · Premium','shown in your TradingView account settings'),o:["Free","Essential","Plus","Premium"]},
+      {id:'I12',st:'Data',q:"Which gold feed do you chart? (day start times differ by feed)",v:()=>`<div class="pic" style="padding:10px;text-align:center;font:700 14px Helvetica,Arial,sans-serif">XAUUSD · 1D · <span style="color:#c4501b;border-bottom:2px solid #c4501b">OANDA</span><div style="font-weight:400;font-size:11px;color:#5b5243;margin-top:4px">the feed name sits next to the symbol at the top-left of your chart</div></div>`,o:["OANDA","TVC","FXCM","Capital.com","Other (write it)"]},
+      {id:'I13',st:'Filter',q:"Should it stay quiet on certain days? (tick all)",m:1,
+       v:()=>ops([{l:'H',h:'Holiday',b:card('🏦','bank closed')},{l:'½',h:'Half-day',b:card('◐','thin volume')},{l:'N',h:'News',b:card('08:30','big data release')}]),
+       o:["Bank holidays","Half-days / thin volume","Big news days","Never filter, I decide"]},
+      {id:'I14',st:'Safety',q:"Alerts only, or send orders automatically one day?",
+       v:()=>ops([{l:'A',h:'Alerts only',b:flow(['Indicator','Phone alert','YOU decide'],2)},{l:'B',h:'Orders later',b:flow(['Indicator','Auto order','Broker'],1)}]),
+       o:["A · Alerts only","B · Maybe orders later","C · Never orders"]}]},
+ {id:'C5',t:'How we know it is right',plain:`We never trust it until it matches you. You mark past days by hand (your answer key). We compare.`,neutral:1,
+  qs:[{id:'I15',st:'Checking',q:"Will you mark past days by hand as an answer key?",
+       v:()=>`<div class="pic"><table class="t"><tr><th>Day</th><th>You marked</th><th>Indicator</th><th></th></tr><tr><td>Day 1</td><td>Setup 3</td><td>Setup 3</td><td class="ok">✔</td></tr><tr><td>Day 2</td><td>Skip</td><td>Setup 1</td><td style="color:#c0392b;font-weight:700">✘ fix it</td></tr></table></div>`,
+       o:["A · Yes: about 10 days","B · Yes: 20 or more","C · Maybe later","D · No"]},
+      {id:'I16',st:'Checking',q:"Do you want a backtest version later, built on the same rules?",
+       v:()=>ops([{l:'A',h:'Indicator only',b:card('signals on your chart','live use')},{l:'B',h:'Also backtest',b:card('wins · losses · average reward','tested on past data')}]),
+       o:["A · Indicator only","B · Also a backtest later"]}]}
+ ]}
+];
+
+/* ============ state + storage ============ */
+const LS='fmt-answers-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){S={}}
+let dirMode='both',tab='A',db=null,dbState='';
+const all=[];PARTS.forEach(p=>p.items.forEach(it=>(it.qs||[]).forEach(q=>all.push({p,it,q}))));
+const isAns=id=>{const a=S[id];return !!(a&&((a.c&&a.c.length)||(a.n&&a.n.trim())))};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const timers={};
+function remember(id,q){
+  const a=S[id];if(!a)return;a.u=Date.now();a.q=q.slice(0,90);saveLocal();paintProg();
+  if(!db)return;clearTimeout(timers[id]);
+  timers[id]=setTimeout(async()=>{try{await db.collection('answers').doc(id.replace(/\./g,'_')).set({id,c:a.c||[],n:a.n||'',t:a.t||'',u:a.u,q:a.q});dbState='synced'}catch(e){dbState='local'}paintSync()},600);
+}
+function paintProg(){
+  const n=all.filter(x=>isAns(x.q.id)).length;
+  $('#prog').style.width=(n/all.length*100)+'%';
+  const pp=PARTS.find(p=>p.k===tab),pq=all.filter(x=>x.p===pp),pn=pq.filter(x=>isAns(x.q.id)).length;
+  $('#stat').textContent=`${n}/${all.length} answered · this part ${pn}/${pq.length}`;
+}
+function paintSync(){
+  $('#syncnote').textContent=dbState==='synced'?'Answers are saved to the sheet, so Claude can read them. Also kept on this device.':dbState==='local'?'Saved on this device. Sharing with Claude is not working right now: use "Copy my answers".':'Saved on this device. Sharing with Claude connects in a moment; if not, use "Copy my answers".';
+}
+
+/* ============ render ============ */
+function pics(it){
+  if(!it.pic)return '';
+  if(it.neutral)return `<div class="pic">${it.pic()}</div>${it.after||''}`;
+  const ds=dirMode==='both'?['bull','bear']:[dirMode];
+  return `<div class="pics">${ds.map(d=>`<div class="pic"><div class="cap ${d==='bull'?'bu':'be'}">${d==='bull'?'BULLISH':'BEARISH'}</div>${it.pic(d)}</div>`).join('')}</div>${it.after||''}`;
+}
+function qHtml(p,it,q){
+  const a=S[q.id]||{c:[],n:'',t:''};
+  const ns=q.o&&q.o.length?[...q.o,p.ns]:[];
+  let vh='';
+  if(q.v){
+    if(q.dir&&dirMode==='both')vh=['bull','bear'].map(d=>`<div class="dirrow ${d==='bull'?'bu':'be'}">${d==='bull'?'BULLISH':'BEARISH'}</div>${q.v(d)}`).join('');
+    else vh=q.v(q.dir?(dirMode==='bear'?'bear':'bull'):'bull');
+  }
+  return `<div class="q" data-q="${q.id}"><div class="qt">${q.st?`<span class="stage">${esc(q.st.toUpperCase())}</span>`:''}<span class="badge">${q.id}</span>${esc(q.q)}</div>
+   ${vh?`<div class="qv">${vh}</div>`:''}
+   ${ns.length?`<div class="chips">${ns.map((o,i)=>`<button class="chip${i===ns.length-1?' ns':''}${(a.c||[]).includes(o)?' on':''}" data-o="${esc(o)}" data-m="${q.m?1:0}">${esc(o)}</button>`).join('')}</div>`:''}
+   <div class="inp">${p.ts?`<input class="t" placeholder="video time" value="${esc(a.t||'')}" data-f="t">`:''}<input class="n" placeholder="${ns.length?'Your words (optional)':'Your answer'}" value="${esc(a.n||'')}" data-f="n"></div></div>`;
+}
+const STAGES=['Bias','1h confirm','London read','Pick setup','Sweep','CISD','Entry','Done / invalid'];
+function pipe(on){return `<div class="pipe">${STAGES.map((s,i)=>`<span class="${i===on?'on':''}">${i+1} ${s}</span>`).join('')}</div>`}
+
+/* ---- mock-up ---- */
+const MC=[[101.5,102.5,100.8,101.0],[101.0,102.0,100.5,101.8],[101.8,103.0,101.2,102.3],[102.3,102.8,100.9,101.2],[101.2,102.4,100.6,102.0],[102.0,102.6,100.9,101.3],[101.3,101.9,100.4,100.8],[100.8,101.5,100.2,101.0],[101.0,101.3,99.0,99.5],[99.5,99.8,97.4,98.0],[98.0,102.0,97.8,101.6],[101.6,102.2,100.6,101.9],[101.9,102.1,101.0,101.2],[101.2,101.4,99.9,100.9],[100.9,103.5,100.7,103.2],[103.2,104.8,102.9,104.5],[104.5,105.6,104.0,105.3],[105.3,106.2,104.8,105.0],[105.0,106.9,104.9,106.6],[106.6,108.2,106.3,107.9],[107.9,108.8,107.2,107.5],[107.5,109.3,107.3,109.0]].map(a=>({o:a[0],h:a[1],l:a[2],c:a[3]}));
+const MS=[
+ {n:'Before New York',last:7,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','wait','waiting'],['CISD','wait','waiting'],['Entry zone','wait','-']],st:'WATCHING',stc:'#7a705f',pi:3},
+ {n:'Sweep',last:9,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','ok','London low taken'],['CISD','wait','waiting'],['Entry zone','wait','-']],st:'SWEPT: waiting for CISD',stc:'#b58a1f',pi:4},
+ {n:'CISD',last:10,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','ok','London low taken'],['CISD','ok','Body closed above'],['Entry zone','wait','finding it']],st:'CONFIRMED',stc:'#0e8896',pi:5},
+ {n:'Entry zone',last:12,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','ok','London low taken'],['CISD','ok','Body closed above'],['Entry zone','ok','Marked (FVG)']],st:'ARMED: wait for pullback',stc:'#c4501b',pi:6},
+ {n:'Entry',last:13,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','ok','London low taken'],['CISD','ok','Body closed above'],['Entry zone','ok','Touched']],st:'IN TRADE',stc:'#2e7d5b',pi:6},
+ {n:'Target',last:21,rows:[['Daily bias','ok','Bullish'],['1h confirm','ok','Bullish CISD'],['London read','ok','Consolidation'],['Setup','ok','3 Manipulation'],['Sweep','ok','London low taken'],['CISD','ok','Body closed above'],['Entry zone','ok','Touched']],st:'DONE: target hit',stc:'#2e7d5b',pi:7}];
+let mockStage=0,mockDir='bull';
+function mockHtml(){
+  const st=MS[mockStage],bull=mockDir==='bull',cs=MC.slice(0,st.last+1);
+  const o={w:380,h:280,n:22,aria:'mock indicator on a chart',bands:[{i1:0,i2:7,fill:'rgba(122,112,95,.10)',label:'London',col:MUT},{i1:8,i2:21,fill:'rgba(196,80,27,.07)',label:'New York',col:ACC}],boxes:[{i1:0,i2:7,p1:100.2,p2:103.0,fill:'none',col:MUT}],lines:[],tags:[]};
+  if(st.last>=8)o.tags.push({i:8,pos:'top',text:'08:30',color:ACC});
+  if(mockStage>=1)o.tags.push({i:9,pos:'bottom',text:'sweep',color:BAD});
+  if(mockStage>=2){o.lines.push({p:101.0,color:PUR,label:'CISD level',i1:8});o.tags.push({i:10,pos:'top',text:'CISD',color:GOOD})}
+  if(mockStage>=3){o.boxes.push({i1:11,i2:Math.min(st.last+1,14)<21?14:21,p1:99.8,p2:100.6,fill:'rgba(14,136,150,.2)',col:GOOD,label:'entry zone'});o.lines.push({p:97.0,color:BAD,label:'stop',i1:11,right:1});o.lines.push({p:109,color:GOOD,label:'target',i1:11,right:1})}
+  if(mockStage>=4)o.tags.push({i:13,pos:'bottom',text:'entry',color:ACC});
+  if(mockStage>=5)o.tags.push({i:21,pos:'top',text:'target hit',color:GOOD});
+  const sv=bull?chart(cs,o):chart(flipC(cs),{...o,boxes:o.boxes.map(b=>({...b,p1:200-b.p2,p2:200-b.p1})),lines:o.lines.map(l=>({...l,p:200-l.p})),tags:o.tags.map(t=>({...t,pos:t.pos==='top'?'bottom':'top'}))});
+  const dirTxt=bull?'Bullish':'Bearish',dc=bull?'up':'dn';
+  const rows=st.rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]}">${r[1]==='ok'?'✔ ':'… '}${r[2].replace('Bullish',dirTxt).replace('London low taken',bull?'London low taken':'London high taken').replace('Body closed above',bull?'Body closed above':'Body closed below')}</td></tr>`).join('');
+  return `${pipe(st.pi)}
+   <div class="slider"><button class="btn" data-ms="-1">◀</button><input type="range" min="0" max="${MS.length-1}" value="${mockStage}" id="msl" aria-label="mock-up step"><button class="btn" data-ms="1">▶</button></div>
+   <div style="font-weight:700;margin-bottom:6px">Step ${mockStage+1}/${MS.length}: ${st.n}</div>
+   <div class="seg" style="width:max-content;margin-bottom:8px"><button data-md="bull" class="${bull?'on':''}">Bullish</button><button data-md="bear" class="${bull?'':'on'}">Bearish</button></div>
+   <div class="pic">${sv}</div>
+   <table class="t" style="margin-top:8px"><tr><th colspan="2">Status table (mock)</th></tr>${rows}<tr><td>State</td><td><span class="state" style="background:${st.stc}">${st.st}</span></td></tr></table>
+   <div class="warn">The CISD level here follows choice A2. The reward-vs-risk box is not drawn yet; it comes from your answers in B4.</div>`;
+}
+function repaintHtml(){
+  const cd=(x,top,bot,wt,wb,close,col,l)=>`<line x1="${x}" x2="${x}" y1="${wt}" y2="${wb}" stroke="${col}" stroke-width="2"/><rect x="${x-10}" y="${top}" width="20" height="${bot-top}" fill="${col}"/>`;
+  const panel=(x0,title,body)=>`<g transform="translate(${x0},0)"><rect x="0" y="0" width="112" height="130" fill="#fff" stroke="#d5cbb6"/><text x="56" y="14" font-size="10" font-weight="700" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">${title}</text><line x1="4" x2="108" y1="50" y2="50" stroke="${ACC}" stroke-dasharray="4 3"/>${body}</g>`;
+  return `<div class="pic" style="margin-bottom:8px"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="why signals must wait for the candle to close">
+   ${panel(0,'Candle forming (start)',cd(56,62,100,56,108,0,UPc))}
+   ${panel(124,'Still forming: crosses!',cd(56,32,100,26,108,0,UPc)+`<text x="56" y="124" font-size="10" font-weight="700" fill="${GOOD}" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">signal shows</text>`)}
+   ${panel(248,'Candle closed: gone',cd(56,62,100,26,108,0,UPc)+`<text x="56" y="124" font-size="10" font-weight="700" fill="${BAD}" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">signal vanished</text>`)}
+   <text x="180" y="146" font-size="10" text-anchor="middle" fill="#5b5243" style="font-family:Helvetica,Arial,sans-serif">Rule P2: only trust a candle after it has closed</text></svg></div>`;
+}
+function renderView(){
+  const p=PARTS.find(x=>x.k===tab);
+  let h=`<div class="intro">${p.intro}</div>`;
+  p.items.forEach(it=>{
+    h+=`<div class="card" id="it-${it.id}"><h2><span class="badge">${it.id}</span>${esc(it.t)}</h2>`;
+    if(it.say)h+=`<div class="say">PDF says: ${esc(it.say.replace(/^PDF says: /,''))}</div>`;
+    if(it.plain)h+=`<div class="plain">${it.plain}</div>`;
+    if(it.custom==='mock')h+=`<div id="mock">${mockHtml()}</div>`;
+    if(it.custom==='repaint')h+=repaintHtml();
+    h+=pics(it);
+    (it.qs||[]).forEach(q=>{h+=qHtml(p,it,q)});
+    h+=`</div>`;
+  });
+  $('#view').innerHTML=h;paintProg();
+}
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');
+  if(chip){const qd=chip.closest('.q'),id=qd.dataset.q,o=chip.dataset.o,m=chip.dataset.m==='1';
+    const a=S[id]=S[id]||{c:[],n:'',t:''};a.c=a.c||[];
+    if(m){const i=a.c.indexOf(o);i>=0?a.c.splice(i,1):a.c.push(o);}else a.c=a.c[0]===o&&a.c.length===1?[]:[o];
+    qd.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',a.c.includes(c.dataset.o)));
+    remember(id,all.find(x=>x.q.id===id).q.q);return}
+  const ms=e.target.closest('[data-ms]');if(ms){mockStage=Math.max(0,Math.min(MS.length-1,mockStage+(+ms.dataset.ms)));$('#mock').innerHTML=mockHtml();return}
+  const md=e.target.closest('[data-md]');if(md){mockDir=md.dataset.md;$('#mock').innerHTML=mockHtml();return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='msl'){mockStage=+e.target.value;$('#mock').innerHTML=mockHtml();return}
+  const f=e.target.dataset.f;if(!f)return;const qd=e.target.closest('.q'),id=qd.dataset.q;
+  const a=S[id]=S[id]||{c:[],n:'',t:''};a[f]=e.target.value;remember(id,all.find(x=>x.q.id===id).q.q);
+});
+$('#dirseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dirMode=b.dataset.d;document.querySelectorAll('#dirseg button').forEach(x=>x.classList.toggle('on',x===b));renderView()});
+function buildTabs(){$('#tabs').innerHTML=PARTS.map(p=>`<button class="tab${p.k===tab?' on':''}" data-k="${p.k}">${p.name}</button>`).join('');}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k;buildTabs();renderView();window.scrollTo(0,0)});
+$('#copy').onclick=async()=>{
+  const lines=all.filter(x=>isAns(x.q.id)).map(x=>{const a=S[x.q.id];return `${x.q.id}: ${(a.c||[]).join(' + ')}${a.t?' | '+a.t:''}${a.n?' | '+a.n:''}`});
+  const t=lines.length?lines.join('\n'):'(no answers yet)';
+  const box=$('#copybox');box.value=t;box.style.display='block';box.select();
+  try{await navigator.clipboard.writeText(t);$('#copy').textContent='Copied ✓';setTimeout(()=>$('#copy').textContent='Copy my answers',1800)}catch(e){}
+};
+
+/* ============ start ============ */
+buildTabs();renderView();paintSync();
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    db=await claude.use('db');if(!db)return;
+    const snap=await db.collection('answers').get();
+    let changed=false;
+    snap.docs.forEach(d=>{const r=d.data();if(!r||!r.id)return;const l=S[r.id];if(!l||(r.u||0)>(l.u||0)){S[r.id]={c:r.c||[],n:r.n||'',t:r.t||'',u:r.u||0,q:r.q||''};changed=true}});
+    if(changed){saveLocal();renderView()}
+    dbState='synced';paintSync();
+  }catch(e){dbState='local';paintSync()}
+})();
+</script>
+</body>
+</html>

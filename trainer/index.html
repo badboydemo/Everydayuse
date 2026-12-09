@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fractal Model Trainer</title>
+<meta name="claude:search" content="A paper-style field notebook for learning a candle-chart trading routine. Short diagram cards, then timed drills: Day 1 spots daily candle 2 sweeps, Day 2 confirms them with an hourly CISD. Progress ticks a pre-trade checklist. Works like flashcards or a quiz.">
+<style>
+:root{--paper:#efe9dc;--card:#faf6ec;--chart:#ffffff;--line:#d5cbb6;--ink:#211c16;--mut:#7a705f;--acc:#c4501b;--up:#0e8896;--dn:#4a4a4a;--good:#2e7d5b;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:18px 14px 70px}
+main{max-width:560px;margin:0 auto}
+.mono,h2,.tab,.steps small,.stats div,.cap,.lbl,.tag{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:12px}
+h1{font:700 27px/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--mut);margin-top:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);margin-bottom:14px;overflow-x:auto}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 11px 7px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;letter-spacing:.03em}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tab:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px;margin:12px 0}
+h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0 7px 10px;border-bottom:1px dotted var(--line);border-left:4px solid transparent;font-size:15px;color:var(--mut)}
+.steps li:before{counter-increment:s;content:counter(s) ".";font:700 13px ui-monospace,Menlo,monospace;width:18px}
+.steps li.on{color:var(--ink);border-left-color:var(--acc);font-weight:700;background:#f2e7d3}
+.steps small{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.steps li.on small{color:var(--acc)}
+.chart{width:100%;height:auto;display:block;background:var(--chart);border:1px solid var(--line)}
+.lbl{font-size:10.5px;font-weight:700;paint-order:stroke;stroke:var(--chart);stroke-width:3px}
+.tag{font-size:11px;font-weight:700;paint-order:stroke;stroke:var(--chart);stroke-width:3px}
+.slide h3{font:700 23px/1.15 Georgia,serif;margin:0 0 4px}
+.slide p{margin:0 0 10px;font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cap{font-size:11px;text-align:center;margin-top:5px;font-weight:700;letter-spacing:.06em}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}
+.dots{display:flex;gap:6px}.dots i{width:18px;height:3px;background:var(--line)}.dots i.on{background:var(--ink)}
+button{font:inherit;font-weight:700;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;padding:10px 14px;cursor:pointer}
+button:hover:not(:disabled){background:#e9dfca}
+button:disabled{opacity:.35;cursor:default}
+button.pri{background:var(--ink);color:var(--paper)}
+button.pri:hover:not(:disabled){background:#3a3228}
+.test{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin-bottom:10px}
+.test div{padding:8px;font-size:13px;text-align:center;border-right:1px solid var(--ink)}
+.test div:last-child{border-right:0}
+.test b{display:block;font:700 20px Georgia,serif;color:var(--acc)}
+.bias{border:1.5px solid var(--ink);padding:7px 10px;margin-bottom:8px;font-size:14px;font-weight:700;display:flex;justify-content:space-between}
+.bias.bull{border-color:var(--up);color:var(--up)}.bias.bear{border-color:var(--dn);color:var(--dn)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:8px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:6px 2px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.stats b{display:block;font:700 20px Georgia,serif;color:var(--ink);text-transform:none;letter-spacing:0}
+.bar{height:4px;background:var(--line);margin-bottom:10px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.ans button{padding:12px 4px;font-size:14px}
+.ans .bu{border-color:var(--up);color:var(--up)}.ans .be{border-color:var(--dn);color:var(--dn)}.ans .bad{border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:10px;padding:9px 12px;font-size:15px;display:none;border-left:5px solid}
+.fb.ok{display:block;background:#e3eddd;border-color:var(--good)}
+.fb.no{display:block;background:#f3dcd3;border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;color:var(--paper);margin-top:1px}
+.box.on{background:var(--good);border-color:var(--good)}
+.done{display:none;margin-top:10px;border:1.5px solid var(--good);background:#e3eddd;padding:10px;font-size:15px}
+.done.show{display:block}
+.reset{border:0;background:none;color:var(--mut);font-size:12px;font-weight:400;padding:4px;text-decoration:underline}
+kbd{font:11px ui-monospace,monospace;border:1px solid currentColor;border-radius:2px;padding:0 4px;opacity:.7}
+.hint{font-size:12px;color:var(--mut)}
+table.map{width:100%;border-collapse:collapse;font-size:16px}
+table.map td{border:1px solid var(--ink);padding:10px;text-align:center}
+table.map td.l{text-align:left;font-weight:700}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
+.view[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Fractal Model Trainer</h1>
+  <div class="sub">Field notebook. Learn the routine by doing it, one step a day.</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-d="1">DAY 1 · BIAS</button>
+  <button class="tab" data-d="2">DAY 2 · CISD</button>
+  <button class="tab" disabled>D3 SESSIONS</button>
+  <button class="tab" disabled>D4 ENTRY</button>
+  <button class="tab" disabled>D5 SETUPS</button>
+  <button class="tab" disabled>D6 FULL</button>
+  <button class="tab" disabled>D7 EXAM</button>
+</nav>
+
+<div class="card">
+  <h2>Your daily routine</h2>
+  <ol class="steps" id="steps">
+    <li>Mark the daily bias<small></small></li>
+    <li>Confirm on 1h with CISD<small></small></li>
+    <li>Pick timeframe pair<small></small></li>
+    <li>Let the wick form, wait<small></small></li>
+    <li>Enter from protected swing<small></small></li>
+  </ol>
+</div>
+
+<!-- DAY 1 -->
+<div class="view" id="v1">
+  <div class="card slide">
+    <h2>Step 1 · Learn (4 cards)</h2>
+    <div id="slide1"></div>
+    <div class="nav"><button id="prev1">←</button><div class="dots" id="dots1"></div><button id="next1" class="pri">Next →</button></div>
+  </div>
+  <div class="card" id="drill1">
+    <h2>Step 1 · Drill: is this a daily C2?</h2>
+    <div class="test">
+      <div><b>1</b>Swept C1's high or low?</div>
+      <div><b>2</b>Closed back through it?</div>
+      <div><b>3</b>Low = Bull<br>High = Bear</div>
+    </div>
+    <div class="stats"><div><b id="st1">0</b>streak</div><div><b id="ac1">–</b>accuracy</div><div><b id="tm1">–</b>avg sec</div><div><b id="bs1">0</b>best</div></div>
+    <div class="bar"><i id="pg1"></i></div>
+    <div id="chart1"></div>
+    <div class="ans">
+      <button class="bu" data-a="bull">▲ Bullish C2<br><kbd>1</kbd></button>
+      <button class="be" data-a="bear">▼ Bearish C2<br><kbd>2</kbd></button>
+      <button data-a="none">✕ No C2<br><kbd>3</kbd></button>
+    </div>
+    <div class="fb" id="fb1"></div>
+    <div class="nav"><span class="hint">Goal: 5 right in a row, under 5 sec each</span><button id="nq1" class="pri" disabled>Next <kbd>Enter</kbd></button></div>
+    <div class="done" id="dn1"><b>Day 1 complete.</b> Step 1 of your routine is automatic. Open the Day 2 tab.</div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="view" id="v2" hidden>
+  <div class="card slide">
+    <h2>Step 2 · Learn (4 cards)</h2>
+    <div id="slide2"></div>
+    <div class="nav"><button id="prev2">←</button><div class="dots" id="dots2"></div><button id="next2" class="pri">Next →</button></div>
+  </div>
+  <div class="card" id="drill2">
+    <h2>Step 2 · Drill: is the hourly CISD confirmed?</h2>
+    <div class="test">
+      <div><b>1</b>Find the series of candles into the swing</div>
+      <div><b>2</b>Did a candle's BODY close past its open? (wick ≠ close)</div>
+      <div><b>3</b>Same way as the daily bias?</div>
+    </div>
+    <div class="stats"><div><b id="st2">0</b>streak</div><div><b id="ac2">–</b>accuracy</div><div><b id="tm2">–</b>avg sec</div><div><b id="bs2">0</b>best</div></div>
+    <div class="bar"><i id="pg2"></i></div>
+    <div id="bias2"></div>
+    <div id="chart2"></div>
+    <div class="ans">
+      <button class="bu" data-a="yes">✔ Confirmed<br><kbd>1</kbd></button>
+      <button data-a="wait">… Not yet<br><kbd>2</kbd></button>
+      <button class="bad" data-a="wrong">✕ Wrong way<br><kbd>3</kbd></button>
+    </div>
+    <div class="fb" id="fb2"></div>
+    <div class="nav"><span class="hint">Goal: 5 right in a row, under 6 sec each</span><button id="nq2" class="pri" disabled>Next <kbd>Enter</kbd></button></div>
+    <div class="done" id="dn2"><b>Day 2 complete.</b> Steps 1 and 2 are automatic. Tell Claude <b>"Day 3"</b> for sessions and timeframe pairs.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Pre-trade checklist (ticks as you learn)</h2>
+  <div class="ck"><div class="box" id="ck1"></div><div>Daily bias is marked from a candle 2 closure (sweep of a high or low, then a close back through it)</div></div>
+  <div class="ck"><div class="box" id="ck2"></div><div>Hourly CISD closes through the series of candles that made the swing, in the same direction as the daily bias</div></div>
+  <div style="text-align:right;margin-top:8px"><button class="reset" id="reset">Reset progress</button></div>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const rand=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const UP='#0e8896',DN='#4a4a4a',BAD='#c0392b',CUP='#26c6da',CDN='#5c5c5c',INK='#211c16',ACC='#c4501b',MUT='#7a705f';
+
+/* ---------- chart ---------- */
+function chart(c,o={}){
+  const W=o.w||340,H=o.h||230,pl=12,pr=(o.w||340)>=300?46:12,pt=30,pb=32;
+  const lines=o.lines||[],tags=o.tags||[];
+  let mn=1e9,mx=-1e9;
+  c.forEach(k=>{mn=Math.min(mn,k.l);mx=Math.max(mx,k.h)});
+  lines.forEach(l=>{mn=Math.min(mn,l.p);mx=Math.max(mx,l.p)});
+  const y=p=>pt+(mx-p)/(mx-mn)*(H-pt-pb);
+  const slot=(W-pl-pr)/c.length,bw=Math.min(26,slot*.56);
+  const x=i=>pl+slot*(i+.5);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="candlestick chart">`;
+  const axis=pr>12;
+  if(axis){
+    const rng=mx-mn,raw=rng/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(m=>m*mag).find(v=>v>=raw)||raw;
+    for(let v=Math.ceil(mn/st)*st;v<=mx;v+=st){
+      s+=`<line x1="0" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#eceff1" stroke-width="1"/>`;
+      s+=`<text x="${W-pr+5}" y="${y(v)+4}" font-size="10.5" fill="#555" font-family="Helvetica,Arial,sans-serif">${v.toFixed(st<1?1:0)}</text>`;}
+    s+=`<line x1="${W-pr}" x2="${W-pr}" y1="0" y2="${H}" stroke="#eceff1"/>`;
+  }
+  lines.forEach(l=>{const col=l.color||ACC;
+    s+=`<line x1="0" x2="${W}" y1="${y(l.p)}" y2="${y(l.p)}" stroke="${col}" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+    s+=`<text x="${pl}" y="${y(l.p)-5}" class="lbl" fill="${col}">${l.label}</text>`;});
+  c.forEach((k,i)=>{
+    const col=k.c>=k.o?CUP:CDN,top=y(Math.max(k.o,k.c)),h=Math.max(2,Math.abs(y(k.o)-y(k.c)));
+    s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="2"/>`;
+    s+=`<rect x="${x(i)-bw/2}" y="${top}" width="${bw}" height="${h}" fill="${col}"/>`;});
+  tags.forEach(t=>{
+    const k=c[t.i];let yy=t.pos==='top'?y(k.h)-8:y(k.l)+16;
+    yy=Math.max(12,Math.min(H-4,yy));
+    s+=`<text x="${x(t.i)}" y="${yy}" text-anchor="middle" class="tag" fill="${t.color||INK}">${t.text}</text>`;});
+  if(axis&&!o.noLast){const lc=c[c.length-1].c;
+    s+=`<line x1="0" x2="${W-pr}" y1="${y(lc)}" y2="${y(lc)}" stroke="#777" stroke-dasharray="1.5 2.5"/>`;
+    s+=`<rect x="${W-pr}" y="${y(lc)-9}" width="${pr}" height="18" fill="#5c5c5c"/><text x="${W-pr+5}" y="${y(lc)+4}" font-size="10.5" fill="#fff" font-family="Helvetica,Arial,sans-serif">${lc.toFixed(1)}</text>`;}
+  return s+'</svg>';
+}
+const flipC=a=>a.map(k=>({o:200-k.o,c:200-k.c,h:200-k.l,l:200-k.h}));
+const flipL=a=>a.map(l=>({...l,p:200-l.p}));
+const f1=v=>v.toFixed(1);
+
+/* ---------- learn cards ---------- */
+function Learn(n,slides,onEnd){
+  let i=0;
+  const show=()=>{
+    $('#slide'+n).innerHTML=slides[i]();
+    $('#dots'+n).innerHTML=slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+    $('#prev'+n).disabled=i===0;
+    $('#next'+n).textContent=i===slides.length-1?'Start drill ↓':'Next →';
+  };
+  $('#prev'+n).onclick=()=>{if(i>0){i--;show()}};
+  $('#next'+n).onclick=()=>{if(i<slides.length-1){i++;show()}else $('#drill'+n).scrollIntoView({behavior:'smooth'})};
+  show();
+}
+
+/* Day 1 cards */
+const base=[{o:100,h:101,l:97,c:98},{o:98,h:99,l:94,c:95},{o:95,h:98,l:93.5,c:97},{o:97,h:98,l:92,c:93},{o:93,h:96,l:90,c:95},{o:95,h:97,l:93,c:96}];
+const sweep=base.concat([{o:94,h:95,l:87.5,c:92.5}]);
+const c1={o:99,h:100,l:90,c:91},c2={o:91,h:96.5,l:87,c:96},c3={o:96,h:103,l:95.5,c:102};
+Learn(1,[
+ ()=>`<h3>1 · Liquidity</h3><p>Stop orders pile up just beyond highs and lows.</p>`+chart(base,{lines:[{p:90,label:'SWING LOW'}],tags:[{i:4,pos:'bottom',text:'stops sit below',color:BAD}]}),
+ ()=>`<h3>2 · The sweep</h3><p>Price grabs those stops, then snaps back.</p>`+chart(sweep,{lines:[{p:90,label:'SWING LOW'}],tags:[{i:6,pos:'bottom',text:'wick = sweep',color:UP}]}),
+ ()=>`<h3>3 · C2 = sweep + close back</h3><p>Low swept, closed back above: <span class="up">bull</span>. Mirror: <span class="dn">bear</span>.</p><div class="pair"><div>`+
+   chart([c1,c2],{w:170,h:220,lines:[{p:90,label:'C1 LOW'}],tags:[{i:0,pos:'top',text:'C1'},{i:1,pos:'bottom',text:'C2 ✓',color:UP}]})+`<div class="cap up">BULLISH C2</div></div><div>`+
+   chart(flipC([c1,c2]),{w:170,h:220,lines:flipL([{p:90,label:'C1 HIGH'}]),tags:[{i:0,pos:'bottom',text:'C1'},{i:1,pos:'top',text:'C2 ✓',color:DN}]})+`<div class="cap dn">BEARISH C2</div></div></div>`,
+ ()=>`<h3>4 · C3 = confirmation</h3><p>C3 expands. <span class="up">Daily bias: BULLISH.</span></p>`+chart([c1,c2,c3],{lines:[{p:90,label:'C1 LOW'}],tags:[{i:0,pos:'top',text:'C1'},{i:1,pos:'bottom',text:'C2',color:UP},{i:2,pos:'top',text:'C3 →',color:UP}]})
+]);
+
+/* Day 2 cards: series of down candles from S=100 into a low */
+const A=[{o:97.5,h:99,l:97,c:98.5},{o:98.5,h:100.6,l:98,c:100},{o:100,h:100.4,l:96.8,c:97.2},{o:97.2,h:97.6,l:94,c:94.5},{o:94.5,h:95,l:90.5,c:91},{o:91,h:93,l:90.2,c:92.5}];
+const confirmC={o:92.5,h:103,l:92,c:102.3},wickC={o:92.5,h:102.5,l:92,c:98.5};
+const S_LINE=[{p:100,label:'SERIES OPEN'}];
+Learn(2,[
+ ()=>`<h3>1 · Find the series</h3><p>The down-closing candles that pushed price into the low. The line is the <b>open of the first one</b> (top of its body, not its wick).</p>`+chart(A,{lines:S_LINE,tags:[{i:4,pos:'bottom',text:'down series',color:DN}]}),
+ ()=>`<h3>2 · BODY close, not wick</h3><p>A candle must <b>close</b> beyond the line (its body ends past it). A wick poking through is <b>not</b> a CISD.</p><div class="pair"><div>`+
+   chart(A.concat([confirmC]),{w:170,h:230,lines:[{p:100,label:'SERIES OPEN'}],tags:[{i:6,pos:'top',text:'BODY ✓',color:UP}]})+`<div class="cap up">CISD</div></div><div>`+
+   chart(A.concat([wickC]),{w:170,h:230,lines:[{p:100,label:'SERIES OPEN'}],tags:[{i:6,pos:'top',text:'WICK ✗',color:BAD}]})+`<div class="cap dn">NOT A CISD</div></div></div>`,
+ ()=>`<h3>3 · Match the daily bias</h3><p>Hourly CISD must point the same way as the daily C2.</p><table class="map"><tr><td class="l">Daily</td><td class="l">1h CISD</td><td class="l">Result</td></tr><tr><td class="up">▲ Bull C2</td><td class="up">▲ Bull</td><td class="up">Step 2 ✓</td></tr><tr><td class="dn">▼ Bear C2</td><td class="dn">▼ Bear</td><td class="dn">Step 2 ✓</td></tr><tr><td>Either</td><td>Opposite</td><td><b>No trade</b></td></tr></table>`,
+ ()=>`<h3>4 · Wait for the close</h3><p>A wick through the line is not confirmation. Only a finished candle whose <b>body closes</b> past it is.</p>`+chart(A.concat([{o:92.5,h:102.5,l:92,c:98.5},{o:98.5,h:104,l:98,c:103}]),{lines:S_LINE,tags:[{i:6,pos:'top',text:'wick ✗',color:BAD},{i:7,pos:'top',text:'body ✓',color:UP}]})
+]);
+
+/* ---------- generic drill ---------- */
+function Drill(cfg){
+  const n=cfg.n;let st;
+  try{st=JSON.parse(localStorage.getItem(cfg.key))}catch(e){}
+  st=Object.assign({streak:0,best:0,right:0,total:0,secs:0,complete:false},st||{});
+  const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(st))}catch(e){}};
+  const paint=()=>{
+    $('#st'+n).textContent=st.streak;$('#bs'+n).textContent=st.best;
+    $('#ac'+n).textContent=st.total?Math.round(st.right/st.total*100)+'%':'–';
+    $('#tm'+n).textContent=st.total?(st.secs/st.total).toFixed(1):'–';
+    $('#pg'+n).style.width=Math.min(100,st.streak/5*100)+'%';
+    $('#ck'+n).classList.toggle('on',st.complete);$('#ck'+n).textContent=st.complete?'✓':'';
+    $('#dn'+n).classList.toggle('show',st.complete);
+  };
+  let cur,t0,answered=false;
+  const btns=()=>document.querySelectorAll('#drill'+n+' .ans button');
+  const newQ=()=>{
+    cur=cfg.make();answered=false;t0=Date.now();
+    $('#chart'+n).innerHTML=cfg.render(cur,false);
+    if(cfg.banner)$('#bias'+n).innerHTML=cfg.banner(cur);
+    $('#fb'+n).className='fb';$('#fb'+n).innerHTML='';$('#nq'+n).disabled=true;
+    btns().forEach(b=>b.disabled=false);
+  };
+  const answer=a=>{
+    if(answered||$('#v'+n).hidden)return;answered=true;
+    const dt=(Date.now()-t0)/1000,ok=a===cur.ans;
+    st.total++;st.secs+=Math.min(dt,30);
+    if(ok){st.right++;st.streak++;st.best=Math.max(st.best,st.streak)}else st.streak=0;
+    if(st.streak>=5)st.complete=true;
+    save();paint();
+    const fb=$('#fb'+n);fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'':'<b>✗ Not quite.</b>')+cur.why+`<div class="hint" style="margin-top:4px">${dt.toFixed(1)} sec</div>`;
+    $('#chart'+n).innerHTML=cfg.render(cur,true);
+    btns().forEach(b=>b.disabled=true);$('#nq'+n).disabled=false;
+  };
+  btns().forEach(b=>b.onclick=()=>answer(b.dataset.a));
+  $('#nq'+n).onclick=newQ;
+  document.addEventListener('keydown',e=>{
+    if($('#v'+n).hidden)return;
+    const m={'1':cfg.keys[0],'2':cfg.keys[1],'3':cfg.keys[2]};
+    if(m[e.key])answer(m[e.key]);else if(e.key==='Enter'&&answered)newQ();
+  });
+  paint();newQ();
+  return{reset(){st={streak:0,best:0,right:0,total:0,secs:0,complete:false};save();paint();newQ()}};
+}
+
+/* Day 1 drill: C2 or not */
+function makeC2(){
+  const kind=pick(['c2','c2','c2','break','break','none']);
+  const L=90,Rg=rand(8,12),H=L+Rg;
+  const C1={o:H-1,h:H,l:L,c:rand(L+1,L+2)};
+  let lo,hi,op,cl;
+  if(kind==='c2'){lo=L-rand(1.5,4);cl=rand(L+1.5,L+Rg*.55);op=rand(Math.max(lo+.4,L-1.5),L+2);hi=Math.max(op,cl)+rand(.3,1.2)}
+  else if(kind==='break'){lo=L-rand(2.5,5);cl=rand(lo+.1,lo+(L-lo)*.6);op=rand(L-1,L+1.5);hi=Math.max(op,cl)+rand(.3,1)}
+  else{lo=L+rand(.8,2.5);hi=H-rand(.8,2.5);op=rand(lo,hi);cl=rand(lo,hi)}
+  lo=Math.min(lo,op,cl);hi=Math.max(hi,op,cl);
+  const fill=[];let nx=C1.o;
+  for(let i=0;i<3;i++){const c=nx,o=c+rand(1,3);fill.unshift({o,c,h:o+rand(.3,1),l:c-rand(.3,1)});nx=o}
+  let arr=[...fill,C1,{o:op,h:hi,l:lo,c:cl}];
+  const flip=Math.random()<.5;if(flip)arr=flipC(arr);
+  const n=arr.length,a=arr[n-2],b=arr[n-1];
+  let ans,why;
+  if(kind==='c2'){ans=flip?'bear':'bull';
+    why=flip?`<b>Bearish C2 ✓</b>B swept C1's high (${f1(b.h)} > ${f1(a.h)}) and closed back below it (${f1(b.c)}).`:`<b>Bullish C2 ✓</b>B swept C1's low (${f1(b.l)} < ${f1(a.l)}) and closed back above it (${f1(b.c)}).`}
+  else if(kind==='break'){ans='none';
+    why=flip?`<b>No C2: breakout</b>B swept C1's high but closed <u>above</u> it (${f1(b.c)} > ${f1(a.h)}). No close back = no bias.`:`<b>No C2: breakout</b>B swept C1's low but closed <u>below</u> it (${f1(b.c)} < ${f1(a.l)}). No close back = no bias.`}
+  else{ans='none';why=`<b>No C2: no sweep</b>B stayed inside C1's range (${f1(a.l)}–${f1(a.h)}). Nothing swept = no bias. Stand aside.`}
+  return{arr,ans,why,c1:a};
+}
+const d1=Drill({n:1,key:'fmt-d1-v1',keys:['bull','bear','none'],make:makeC2,
+  render:(c,rev)=>{const n=c.arr.length;
+    return chart(c.arr,{lines:[{p:c.c1.h,label:'C1 HIGH',color:MUT},{p:c.c1.l,label:'C1 LOW',color:MUT}],
+      tags:[{i:n-2,pos:'top',text:'C1'},{i:n-1,pos:'top',text:rev?(c.ans==='none'?'NO C2':(c.ans==='bull'?'C2 ▲':'C2 ▼')):'?',color:rev?(c.ans==='none'?ACC:(c.ans==='bull'?UP:DN)):ACC}]})}});
+
+/* Day 2 drill: CISD */
+function makeCISD(){
+  const kind=pick(['confirm','confirm','wick','below','mismatch']);
+  const chartDir=pick(['bull','bear']);
+  const biasDir=kind==='mismatch'?(chartDir==='bull'?'bear':'bull'):chartDir;
+  const S=100,k=pick([2,3,3,4]);
+  const l2={c:S,o:S-rand(1,2)};l2.h=S+rand(.2,.8);l2.l=l2.o-rand(.2,.6);
+  const l1={c:l2.o,o:l2.o-rand(1,2)};l1.h=l1.c+rand(.2,.7);l1.l=l1.o-rand(.2,.6);
+  const series=[];let o=S;
+  for(let i=0;i<k;i++){const c=o-rand(2,3.5);series.push({o,c,h:o+rand(.2,.7),l:c-rand(.2,.8)});o=c+rand(0,.3)}
+  const last=series[k-1].c;
+  const bo=last,bc=last+rand(.5,1.5);const bounce={o:bo,c:bc,h:bc+rand(.2,.6),l:bo-rand(.2,.6)};
+  let fin;
+  if(kind==='wick'){const c=S-rand(.5,1.5);fin={o:bc,c,h:S+rand(.8,1.5),l:bc-rand(.2,.6)}}
+  else if(kind==='below'){const c=rand(bc+.8,bc+(S-bc)*.5);fin={o:bc,c,h:c+rand(.2,.6),l:bc-rand(.2,.6)}}
+  else{const c=S+rand(.6,1.8);fin={o:bc,c,h:c+rand(.2,.8),l:bc-rand(.2,.6)}}
+  let arr=[l1,l2,...series,bounce,fin];
+  if(chartDir==='bear')arr=flipC(arr);
+  const line=chartDir==='bear'?200-S:S;
+  const F=arr[arr.length-1],word=chartDir==='bull'?'above':'below',cdName=chartDir==='bull'?'bullish':'bearish',bName=biasDir==='bull'?'bullish':'bearish';
+  let ans,why,tag,tagc;
+  if(kind==='confirm'){ans='yes';tag='CISD ✓';tagc=chartDir==='bull'?UP:DN;
+    why=`<b>CISD confirmed ✓</b>The last candle's <u>body closed</u> ${word} the series open (close ${f1(F.c)} vs line ${f1(line)}), same way as the ${bName} daily bias. Step 2 done.`}
+  else if(kind==='wick'){ans='wait';tag='WICK ONLY ✗';tagc=ACC;
+    why=`<b>Not yet</b><u>Wick only.</u> The wick pushed ${word} ${f1(line)}, but the body closed at ${f1(F.c)}, back on the wrong side. Wicks don't count. Wait for a body close.`}
+  else if(kind==='below'){ans='wait';tag='NO CLOSE';tagc=ACC;
+    why=`<b>Not yet</b>Neither wick nor body has reached the series open (${f1(line)}). Keep waiting.`}
+  else{ans='wrong';tag='WRONG WAY';tagc=BAD;
+    why=`<b>Wrong way</b>That's a ${cdName} CISD, but the daily bias is ${bName}. Mismatch = no trade.`}
+  return{arr,ans,why,line,biasDir,tag,tagc};
+}
+const d2=Drill({n:2,key:'fmt-d2-v1',keys:['yes','wait','wrong'],make:makeCISD,
+  banner:c=>`<div class="bias ${c.biasDir}"><span>DAILY BIAS (1h chart below)</span><span>${c.biasDir==='bull'?'▲ BULLISH':'▼ BEARISH'}</span></div>`,
+  render:(c,rev)=>{const n=c.arr.length;
+    return chart(c.arr,{lines:rev?[{p:c.line,label:'SERIES OPEN',color:ACC}]:[],tags:[{i:n-1,pos:'top',text:rev?c.tag:'?',color:rev?c.tagc:ACC}]})}});
+
+/* ---------- tabs + routine sync ---------- */
+const stepDay=['Day 1','Day 2','Day 3','Day 3','Day 4'];
+function setDay(d){
+  document.querySelectorAll('.tab[data-d]').forEach(t=>t.classList.toggle('on',+t.dataset.d===d));
+  $('#v1').hidden=d!==1;$('#v2').hidden=d!==2;
+  document.querySelectorAll('#steps li').forEach((li,i)=>{
+    li.classList.toggle('on',i===d-1);
+    li.querySelector('small').textContent=i===d-1?'today':stepDay[i];
+  });
+}
+document.querySelectorAll('.tab[data-d]').forEach(t=>t.onclick=()=>setDay(+t.dataset.d));
+$('#reset').onclick=()=>{d1.reset();d2.reset()};
+setDay(1);
+</script>
+</body>
+</html>
