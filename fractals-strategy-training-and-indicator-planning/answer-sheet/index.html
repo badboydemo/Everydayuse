@@ -74,6 +74,9 @@ table.t th{background:var(--paper)}
 .dirrow.bu{color:var(--teal)}.dirrow.be{color:var(--grey)}
 .qv{margin:4px 0}
 .qv>svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+table.sett td{vertical-align:top;font-size:12.5px}
+table.sett td.mono{white-space:nowrap}
+.cf{font:700 11px ui-monospace,Menlo,monospace}.cf-clear{color:var(--good)}.cf-reasonable{color:#b58a1f}
 </style>
 </head>
 <body>
@@ -162,19 +165,34 @@ const C1k={o:99,h:100,l:90,c:91},C2k={o:91,h:96.5,l:87,c:96},C3k={o:96,h:103,l:9
 const tent=n=>{const a=[];for(let i=-n;i<=n;i++){const h=100-Math.abs(i)*1.4+(i===0?1.5:0);a.push({o:h-1.2,c:h-.2,h:h+.4,l:h-1.8})}return a};
 
 /* ============ PART DATA ============ */
+const SETA=[
+ ["A1.1","How far must C2 close back?","A. Just back through the level. No depth rule (nothing about the middle) in the PDF or the videos.","PDF p.1 step 1; notes 01 ex 3, 02 ex 5","reasonable"],
+ ["A1.2","Bias set at C2, or wait for C3?","A. Set at C2: read the reversal candle, trade the next day. C3 is not a gate (PDF p.8 'candle 3 continuation' is the strongest stack, not a rule).","PDF p.1 step 1, p.6; notes 01 ex 3, 02 ex 5","reasonable"],
+ ["A2.3","Must the body close through, or is a wick enough?","A. The body must close through. A wick alone does not count.","PDF p.1 step 2 ('close through'); notes 01 to 03 ('close over'); wick never discussed","reasonable"],
+ ["A3.1","Which chart confirms the bias?","A. Always the 1h.","PDF p.1 step 2, p.6; videos silent","clear"],
+ ["A3.2","Daily up, 1h CISD down: what happens?","A. No trade (stand aside). One unticked box means no trade.","PDF p.1, p.6","clear"],
+ ["A3.3","When must the hourly CISD be in?","A. Before 08:30.","PDF p.6 ('Before 08:30')","clear"],
+ ["A4.2","Is 'skip the day' in a video?","B. Only in the PDF. All three transcripts were searched.","notes 01, 02, 03; PDF p.4, p.6, p.9","clear"],
+ ["A4.3","Do the videos add setups or filters?","B. Yes, but no new setup, time filter or news filter. They add detail: 2R working target, partials, stop at the low or the far edge of the order block, fake CISD, propulsion block, midnight open, mean threshold, 30m fallback, retracement variant, FVG-only entry, premium/discount entry.","notes 01 to 03 ('Not in the PDF' lists)","clear"],
+ ["A5.2","Are 08:30, 09:30, 10:00 the key times?","A. Yes: 08:30 news release, 09:30 NYSE open, 10:00.","PDF p.2; notes 01 to 03","clear"],
+ ["A5.3","Which London window is read?","A. 02:00 to 05:00 (EST).","PDF p.2; killzone slides; notes 01 to 03","clear"],
+ ["A6.1","Entry: order block, fair value gap, or either?","C. Either. The PDF says order block or fair value gap. Note 03 ex 4 enters on either and both hit the target.","PDF p.5; note 03 ex 4","clear"],
+ ["A6.2","Are the 3 extras optional?","A. Optional (SMT, standard deviations, 4H power of three).","PDF p.5 ('Optional confluence'); note 03 ex 4 ('if I wanted to add')","clear"],
+ ["A7.3","Where does the stop go?","1. Beyond the sweep: past the swept low or high, or past the far edge of the order block. Not at the CISD level.","notes 01 ex 1-2, 02 ex 1-3, 03 ex 1-3; PDF p.5","clear"]
+];
+const SETB=[
+ ["B1.1","Where does the bias come from?","A. Yesterday's finished C2. Today is then traded as the continuation day.","PDF p.1 step 1 (a closure is a closed candle); notes 01 ex 3, 02 ex 5 ('the next day')","reasonable"],
+ ["B3.1","On which chart is the entry-trigger CISD?","A. The entry chart: 5m (15m is read, 30m when the 15m is messy). The 1h CISD only confirms the bias (A3.1).","notes 01 to 03","reasonable"],
+ ["B4.1","Target for Setups 1 and 2?","Setup 1: T3, 2R in every example (bigger options: internal liquidity, range equilibrium). Setup 2: T2, failure swings and liquidity on the other side, partials, at least about 2R. The minimum R differs between videos: see B4.5.","notes 02 ex 1-3; 01 ex 1-4","reasonable"],
+ ["B6.1","Which count as key levels?","Ticks 1 previous day high/low, 3 equal highs/lows, 5 fair value gap (daily, or an hourly imbalance), 7 Asia/London high or low (caveat: London's own high/low cannot count for the Setup 2 test, because London always reaches its own range; they stay targets and Setup 3 sweep levels). Also shown but not on the list: range high/low, equilibrium or mean threshold of a range, consequent encroachment of a wick or of the week. 6 (HTF order block) is shown once (1h, note 01 ex 5). 2 (weekly high/low) is not shown.","notes 01 ex 1,2,4,5; 02 ex 1; 03 ex 1,4","reasonable"]
+];
 const PARTS=[
 {k:'A',name:'A · Video checks',ns:"Video doesn't say",ts:true,
- intro:`Watch the 3 videos and check what your PDF says. Pictures show each idea, drawn from the PDF's words, <b>not</b> from the videos. Tap the letter that matches the video. Add the video time if you like.`,
+ intro:`Watch the 3 videos and check what your PDF says. Pictures show each idea, drawn from the PDF's words, <b>not</b> from the videos. Tap the letter that matches the video. Add the video time if you like.<br><b>Already settled</b> from the PDF and the video notes: see the Settled card at the end of this part. Tell me if you disagree with a line.`,
  items:[
  {id:'A1',t:'Daily candle 2 (C2)',say:`"price sweeps a previous high or low, then closes back through that level."`,plain:`<b>C1</b> sets a high and a low. <b>C2</b> pokes past one of them, then closes back on the other side. That is the daily bias.`,
   pic:d=>dchart(FILL.concat([C1k,C2k]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2},{p:100,color:MUT,label:'C1 high',bear:'C1 low',i1:2}],tags:[{i:2,pos:'top',text:'C1'},{i:3,pos:'bottom',text:'C2: poke + close back',color:GOOD}]},d),
-  qs:[{id:'A1.1',q:"How far must C2 close back?",dir:1,
-       v:d=>ops([{l:'A',h:'Just back through',b:mc(FILL.concat([C1k,{o:91,h:94,l:87,c:91.5}]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2}],tags:[{i:3,pos:'bottom',text:'just past',color:GOOD}]},d)},{l:'B',h:'Deep inside C1',b:mc(FILL.concat([C1k,{o:91,h:97,l:87,c:96}]),{lines:[{p:90,color:ACC,label:'C1 low',bear:'C1 high',i1:2},{p:95,color:MUT,label:'middle',bear:'middle',i1:2}],tags:[{i:3,pos:'bottom',text:'past middle',color:GOOD}]},d)}]),
-       o:["A · Just back through the level","B · Further inside C1"]},
-      {id:'A1.2',q:"Is the bias set at C2, or do you wait for C3?",dir:1,
-       v:d=>ops([{l:'A',h:'C3 not needed',b:mc(FILL.concat([C1k,C2k]),{tags:[{i:3,pos:'bottom',text:'bias set ✓',color:GOOD}]},d)},{l:'B',h:'Wait for C3',b:mc(FILL.concat([C1k,C2k,C3k]),{tags:[{i:3,pos:'bottom',text:'C2',color:MUT},{i:4,pos:'top',text:'bias set ✓',color:GOOD}]},d)}]),
-       o:["A · Set at C2 (C3 not required)","B · Wait for C3"]},
-      {id:'A1.3',q:"Which candle is C1 when several came before?",dir:1,
+  qs:[{id:'A1.3',q:"Which candle is C1 when several came before?",dir:1,
        v:d=>{const K=[{o:104,h:105,l:102.5,c:103},{o:103,h:103.5,l:100,c:100.8},{o:100.8,h:101.4,l:97.6,c:98.2},{o:98.2,h:100.8,l:98,c:100.2},{o:100.2,h:100.8,l:96.8,c:100.4}];
         return ops([{l:'A',h:'Right before C2',b:mc(K,{lines:[{p:98,color:ACC,label:'C1 low',bear:'C1 high',i1:3}],tags:[{i:3,pos:'bottom',text:'C1',color:ACC},{i:4,pos:'bottom',text:'C2',color:GOOD}]},d)},{l:'B',h:'The swing candle',b:mc(K,{lines:[{p:97.6,color:ACC,label:'C1 low',bear:'C1 high',i1:2}],tags:[{i:2,pos:'bottom',text:'C1',color:ACC},{i:4,pos:'bottom',text:'C2',color:GOOD}]},d)}])},
        o:["A · The candle right before C2","B · The candle that made the swing"]}]},
@@ -182,87 +200,47 @@ const PARTS=[
   pic:d=>dchart(A.concat([{o:92.6,h:98.5,l:92.2,c:97.6},{o:97.6,h:103,l:97.2,c:102.2},{o:102.2,h:104,l:98.5,c:99}]),{h:215,lines:[{p:100,color:ACC,label:'A: FIRST candle open',i1:2},{p:94.5,color:PUR,label:'B: LAST candle open',i1:2}],tags:[{i:7,pos:'top',text:'8',color:PUR},{i:8,pos:'top',text:'9',color:GOOD},{i:9,pos:'top',text:'10',color:BAD}],aria:'CISD with two possible lines and three candidates'},d),
   after:`<div class="note"><b style="color:#6a3fb5">8</b> closes past B, short of A &nbsp; <b style="color:#0e8896">9</b> body closes past A &nbsp; <b style="color:#c0392b">10</b> wick past A, closes back</div>`,
   qs:[{id:'A2.1',q:"Where is the line drawn: A (orange), B (purple), or elsewhere?",o:["A · First candle's open (orange)","B · Last candle's open (purple)","C · Elsewhere (write it)"]},
-      {id:'A2.2',q:"Which numbered candles count as a CISD? (8 only if line B. 10 only if a wick counts.)",o:["8","9","10"],m:1},
-      {id:'A2.3',q:"Must the candle CLOSE through the line, or is a wick enough?",dir:1,
-       v:d=>{const S=[A[2],A[3],A[4],A[5],A[6]];return ops([{l:'A',h:'Body must close',b:mc(S.concat([{o:92.6,h:103,l:92.2,c:102.3}]),{lines:[{p:100,color:ACC,label:'line',i1:0}],tags:[{i:5,pos:'top',text:'closes past',color:GOOD}]},d)},{l:'B',h:'Wick is enough',b:mc(S.concat([{o:92.6,h:102.5,l:92.2,c:98.5}]),{lines:[{p:100,color:ACC,label:'line',i1:0}],tags:[{i:5,pos:'top',text:'wick only',color:BAD}]},d)}])},
-       o:["A · Body must close through","B · A wick is enough"]}]},
- {id:'A3',t:'Hourly CISD must match the daily bias',say:`"A bullish daily C2 needs a bullish hourly CISD; a bearish daily C2 needs a bearish one."`,plain:`Step 2 of the routine: the 1-hour chart must agree with the daily chart before you go on.`,neutral:1,
-  pic:()=>`<table class="t"><tr><th>Daily</th><th>Confirm on</th><th>Then</th></tr><tr><td class="up">Bullish C2</td><td>1h bullish CISD</td><td>4h→15m or 1h→5m</td></tr><tr><td class="dn">Bearish C2</td><td>1h bearish CISD</td><td>4h→15m or 1h→5m</td></tr><tr><td colspan="3">Mismatch: no trade</td></tr></table>`,
-  qs:[{id:'A3.1',q:"Which chart confirms the bias?",
-       v:()=>ops([{l:'A',h:'Always the 1h',b:flow(['Daily C2','1h CISD','15m / 5m entry'],1)},{l:'B',h:'The setup chart',b:flow(['Daily C2','4h or 1h CISD','15m / 5m entry'],1)}]),
-       o:["A · Always the 1h","B · The setup timeframe (4h / 1h)"]},
-      {id:'A3.2',q:"The daily says UP but the 1h CISD says DOWN. What happens?",
-       v:()=>ops([{l:'A',h:'No trade',b:flow(['Daily ▲','1h ▼ disagrees','NO TRADE today'],2)},{l:'B',h:'Wait',b:flow(['Daily ▲','1h ▼ disagrees','Wait for 1h ▲, then trade'],2)}]),
-       o:["A · No trade","B · Wait until they agree","C · Other (write it)"]},
-      {id:'A3.3',q:"When must the CISD be in?",
-       v:()=>ops([{l:'A',h:'Before 08:30',b:flow(['CISD forms','08:30 NY opens','Enter'],0)},{l:'B',h:'During New York',b:flow(['08:30 NY opens','CISD forms','Enter'],1)}]),
-       o:["A · Before 08:30","B · Can form during New York"]}]},
- {id:'A4',t:'Pick the New York setup from what London did',say:`Four-row table: London's behaviour decides the setup.`,plain:`London (02:00-05:00) is the warm-up. What it did tells you how to trade New York.`,neutral:1,
-  pic:()=>`<table class="t"><tr><th>London did</th><th>Setup</th></tr><tr><td>Swept a high/low, made the daily wick, CISD confirmed</td><td>1 Continuation</td></tr><tr><td>Did not reach a key level</td><td>2 Reversal</td></tr><tr><td>Consolidated, no clear high/low</td><td>3 Manipulation</td></tr><tr><td>Formed both reversal and expansion</td><td>Skip the day</td></tr></table>`,
-  qs:[{id:'A4.1',q:"Do the videos use these same London conditions?",o:SAME},
-      {id:'A4.2',q:`The "skip the day" rule: is it in a video, or only in the PDF?`,dir:1,
-       v:d=>ops([{l:'?',h:'London did BOTH',b:'<div style="max-width:200px;margin:0 auto">'+mc([{o:101,h:101.6,l:100,c:100.4},{o:100.4,h:100.9,l:97.8,c:98.4},{o:98.4,h:100.6,l:98.2,c:100.3},{o:100.3,h:105.4,l:100,c:105}],{tags:[{i:1,pos:'bottom',text:'reversal',color:BAD},{i:3,pos:'top',text:'expansion',color:GOOD}]},d)+'</div>',t:'→ skip the day (PDF)'}]),
-       o:["A · It is in a video","B · Only in the PDF"]},
-      {id:'A4.3',q:"Do the videos add any setup or filter the PDF leaves out?",v:()=>card('e.g. a 4th setup, a time filter, a news filter','Anything extra?'),o:["A · None","B · Yes (write it)"]}]},
- {id:'A5',t:'Sessions and trading window (EST)',say:`Trade 08:30-12:00. But the PDF's own killzone chart marks New York AM indices as 08:30-11:00.`,plain:`Which hours do you actually trade? The PDF gives two different end times.`,neutral:1,
-  pic:()=>timeline(SESS.concat([{a:8.5,b:12,y:6,col:GOOD,t:'NY AM'}]),[{a:11,y1:48,col:BAD,t:'11:00 (PDF chart)'},{a:8.5,y1:70,col:ACC,t:'08:30',anc:'end',dx:-2},{a:9.5,y1:84,col:ACC,t:'09:30'},{a:10,y1:70,col:ACC,t:'10:00',anc:'start',dx:2}]),
-  qs:[{id:'A5.1',q:"What window does the instructor trade New York in?",o:["A · Until 11:00","B · Until 12:00","C · Other (write it)"]},
-      {id:'A5.2',q:"Are 08:30, 09:30 and 10:00 the key times (orange dots)?",o:["A · Yes","B · Different times (write them)"]},
-      {id:'A5.3',q:"Which London window does the video read (red bar)?",o:["A · 02:00 to 05:00","B · Different (write it)"]}]},
- {id:'A6',t:'NY Manipulation setup',say:`London consolidates. NY sweeps the range low (08:30/09:30), CISD, enter at order block or FVG, stop beyond the sweep, target previous day high or a liquidity pool.`,plain:`London goes sideways. New York first fakes a move (the sweep), then goes the real way.`,
-  pic:d=>dchart(M,{h:215,lines:[{p:99,color:MUT,label:'London range low',bear:'London range high',i1:0},{p:96.5,color:BAD,label:'stop (beyond sweep)',i1:3},{p:106,color:GOOD,label:'target PDH',bear:'target PDL',i1:4,right:1}],tags:[{i:4,pos:'bottom',text:'sweep',color:BAD},{i:7,pos:'top',text:'CISD',color:GOOD},{i:6,pos:'bottom',text:'entry',color:ACC}]},d),
-  qs:[{id:'A6.1',q:"Where is the entry: the order block, the fair value gap, or either?",dir:1,
-       v:d=>{const K=[{o:99,h:99.4,l:98,c:98.4},{o:98.4,h:102.2,l:98.2,c:101.8},{o:101.8,h:103,l:100.6,c:102.6},{o:102.6,h:102.8,l:99.6,c:100.2}];
-        return ops([{l:'A',h:'Order block',b:mc(K,{boxes:[{i1:0,i2:3,p1:98,p2:99.4,fill:'rgba(196,80,27,.18)',col:ACC,label:'OB',bear:'OB'}],tags:[{i:3,pos:'bottom',text:'entry here',color:ACC}]},d),t:'last opposite candle'},{l:'B',h:'Fair value gap',b:mc(K,{boxes:[{i1:0,i2:3,p1:99.4,p2:100.6,fill:'rgba(14,136,150,.2)',col:GOOD,label:'FVG',bear:'FVG'}],tags:[{i:3,pos:'bottom',text:'entry here',color:ACC}]},d),t:'the gap left behind'}])},
-       o:["A · Order block","B · Fair value gap","C · Either"]},
-      {id:'A6.2',q:"The PDF lists 3 extras. Are they optional, or part of the rules?",
-       v:()=>ops([{l:'SMT',h:'twin charts',b:svgw(170,105,`<polyline points="8,50 40,30 70,60 100,35 130,70 162,62" fill="none" stroke="${UPc}" stroke-width="2"/><polyline points="8,58 40,40 70,66 100,44 130,52 162,40" fill="none" stroke="${DNc}" stroke-width="2"/>${tx(85,88,'one: lower low',MUT,'middle',9)}${tx(85,99,'twin: does not',MUT,'middle',9)}`)},{l:'SD',h:'projections',b:svgw(170,90,`<rect x="10" y="62" width="60" height="22" fill="rgba(122,112,95,.2)" stroke="#7a705f"/>${[[48,'2.0'],[36,'2.5'],[22,'4.0'],[10,'4.5']].map(([y,l])=>`<line x1="10" x2="160" y1="${y}" y2="${y}" stroke="${ACC}" stroke-dasharray="4 3"/>${tx(158,y-2,l,ACC,'end',9)}`).join('')}${tx(40,76,'range',MUT,'middle',9)}`)},{l:'PO3',h:'4H power of three',b:svgw(170,90,`<polyline points="8,48 30,44 52,50 74,46 92,70 112,36 160,12" fill="none" stroke="#211c16" stroke-width="2"/>${tx(30,64,'accumulate',MUT,'middle',9)}${tx(92,86,'manipulate',BAD,'middle',9)}${tx(130,46,'distribute',GOOD,'middle',9)}`)}]),
-       o:["A · Optional extras","B · Part of the rules"]}]},
+      {id:'A2.2',q:"Which numbered candles count as a CISD? (8 only if line B. 10 only if a wick counts.)",o:["8","9","10"],m:1}]},
+{id:'A4',t:'London conditions: PDF versus videos',say:`Four-row table: London's behaviour decides the setup.`,plain:`The PDF picks the setup from what London did. The videos mostly match, but Setup 1 is worded slightly differently and Setup 3 overlaps Setup 2 (note 03 says London "consolidates <b>or</b> fails to reach an HTF level"). Reopened because the PDF and the videos do not match exactly.`,neutral:1,
+  qs:[{id:'A4.1',q:"Do the videos use these same London conditions? (Setup 1 is close but not identical; Setup 3 overlaps Setup 2)",o:SAME}]},
+ {id:'A5',t:'NY trading window: PDF versus videos',say:`Trade 08:30-12:00. But the PDF's own killzone chart marks New York AM indices as 08:30-11:00.`,plain:`The PDF text says 12:00, its killzone chart says 11:00, the instructor's slide says 11:00 but he says he extends to 12. Reopened because they do not match.`,neutral:1,
+  qs:[{id:'A5.1',q:"What window does the instructor trade New York in?",o:["A · Until 11:00","B · Until 12:00","C · Other (write it)"]}]},
  {id:'A7',t:'Timeframe pairs and the protected swing',say:`4h candle 2 → execute on 15m. 1h candle 2 → execute on 5m. Enter from a protected swing (FVG, POI or continuation swing point); invalidation beyond it.`,plain:`Look at the big chart for the idea, then zoom in to the small chart to enter.`,neutral:1,
   pic:()=>`<table class="t"><tr><th>Setup timeframe</th><th>Entry timeframe</th></tr><tr><td>4h (candle 2 closure)</td><td>15m</td></tr><tr><td>1h (candle 2 closure)</td><td>5m</td></tr></table>`,
-  qs:[{id:'A7.1',q:"Are the pairs exactly 4h→15m and 1h→5m?",o:SAME},
+  qs:[{id:'A7.1',q:"Are the pairs exactly 4h→15m and 1h→5m? (the videos read on 15m and enter on 5m instead)",o:SAME},
       {id:'A7.2',q:`Which of these is the "protected swing"? (numbers are only candidates, not definitions)`,dir:1,
        v:d=>dchart(M.slice(3),{h:215,w:340,lines:[{p:96.5,color:ACC,label:'1',bear:'1',i1:0},{p:98,color:PUR,label:'2',bear:'2',i1:1},{p:99.3,color:GOOD,label:'3',bear:'3',i1:2,right:1}],tags:[{i:1,pos:'bottom',text:'sweep',color:BAD},{i:4,pos:'top',text:'CISD',color:GOOD}],aria:'candidates for the protected swing'},d),
        o:["1 · The sweep low","2 · The higher low after the CISD","3 · The bottom of the entry zone","D · Explained differently (write it)"]},
-      {id:'A7.3',q:"Where does the stop go?",dir:1,
-       v:d=>dchart(M.slice(3),{h:215,w:340,lines:[{p:96,color:BAD,label:'1',bear:'1',i1:0},{p:97.6,color:PUR,label:'2',bear:'2',i1:1},{p:98.9,color:ACC,label:'3',bear:'3',i1:2,right:1}],tags:[{i:1,pos:'bottom',text:'sweep',color:BAD},{i:4,pos:'top',text:'CISD',color:GOOD}],aria:'three stop positions'},d),
-       o:["1 · Beyond the sweep","2 · Beyond the protected swing","3 · Beyond the CISD level"]}]}
+      {id:'A7.4',q:"Which timeframe pair do you actually trade? (PDF and videos differ, see A7.1)",o:["A · PDF pairs: 4h→15m or 1h→5m","B · Video way: read on 15m (30m if messy), enter on 5m","C · Both are allowed"]}]},
+ {id:'A-settled',t:'Settled from the PDF and the notes',nb:1,plain:`Answered from the PDF text and the three video notes. One line each. Nothing here is a guess about your own trading.`,custom:'settled',set:SETA}
  ]},
 {k:'B',name:'B · PDF gaps',ns:'Not sure yet',
- intro:`Things the PDF does not explain. Answer from your own trading, or from what the videos show. "Not sure yet" is a fine answer: we work it out together.`,
+ intro:`Things the PDF does not explain. Answer from your own trading, or from what the videos show. "Not sure yet" is a fine answer: we work it out together.<br><b>Already settled</b> from the PDF and the video notes: see the Settled card at the end of this part.`,
  items:[
- {id:'B1',t:'Which daily candle gives the bias?',plain:`The day is not finished while you trade New York. So is the bias taken from <b>yesterday's finished</b> candle, or from <b>today's</b> candle that is still forming? And when does a "day" start?`,neutral:1,
+ {id:'B1',t:'Which daily candle gives the bias?',plain:`The day is not finished while you trade New York. The first question (yesterday's finished candle or today's forming one) is settled: see the Settled card (B1.1). Still open: when does a "day" start?`,neutral:1,
   pic:()=>{const s=(x,o,h,l,c,dash)=>{const col=c>=o?UPc:DNc;const top=Math.min(o,c),hh=Math.abs(o-c);return `<line x1="${x}" x2="${x}" y1="${h}" y2="${l}" stroke="${col}" stroke-width="2"/><rect x="${x-14}" y="${top}" width="28" height="${hh}" fill="${dash?'none':col}" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="4 3"':''}/>`};
    return svgw(360,215,`${tx(10,16,'Daily chart','#211c16','start',11)}${s(60,110,90,40,100)}${s(130,100,95,40,60)}${s(200,60,110,45,30)}${s(270,35,70,10,25,1)}${tx(60,130,'day -2',MUT,'middle')}${tx(200,130,'A: yesterday (finished)',GOOD)}${tx(285,150,'B: today (forming)',ACC)}<line x1="30" x2="330" y1="178" y2="178" stroke="#211c16"/><rect x="30" y="165" width="300" height="9" fill="#eadfca"/><line x1="30" x2="30" y1="160" y2="182" stroke="${ACC}" stroke-width="2"/><line x1="190" x2="190" y1="160" y2="182" stroke="${BAD}" stroke-width="2"/>${tx(30,196,'17:00 NY','#211c16','start')}${tx(190,196,'00:00 NY (midnight)')}${tx(330,196,'17:00 next day','#211c16','end')}${tx(180,210,'two ways a "day" can start',MUT,'middle',9,400)}`)},
-  qs:[{id:'B1.1',q:"Where does the bias come from?",o:["A · Yesterday's finished C2 (today should continue)","B · Today's forming candle","C · It depends on the day"]},
-      {id:'B1.2',q:"When does your trading day start?",o:["17:00 New York (orange line)","00:00 New York, midnight (red line)","Other (write it)"]}]},
+  qs:[{id:'B1.2',q:"When does your trading day start?",o:["17:00 New York (orange line)","00:00 New York, midnight (red line)","Other (write it)"]}]},
  {id:'B2',t:'Which swing does the hourly CISD use?',plain:`The PDF says "find the swing high or low". There are many swings on a chart. Which one do you measure from?`,
   pic:d=>dchart(A.concat([{o:92.6,h:94,l:92,c:93.4},{o:93.4,h:95.5,l:93,c:95}]),{h:210,tags:[{i:1,pos:'top',text:'3',color:ACC},{i:5,pos:'bottom',text:'1',color:ACC},{i:8,pos:'top',text:'2',color:ACC}],aria:'three candidate swings'},d),
   after:`<div class="note"><b>1</b> the swing where the daily sweep happened &nbsp; <b>2</b> the newest small swing &nbsp; <b>3</b> an older bigger swing</div>`,
   qs:[{id:'B2.1',q:"Which swing do you measure the hourly CISD from?",o:["1 · The swing at the daily sweep","2 · The newest swing on the 1h","3 · An older, bigger swing","4 · I pick by eye"]}]},
- {id:'B3',t:'The CISD that triggers the entry',plain:`There are <b>two</b> different CISDs. One <b>confirms the bias</b> (on the 1h, question A3). One <b>triggers the entry</b> in Setups 2 and 3 ("wait for a CISD"). This question is only about the entry one.`,neutral:1,
-  qs:[{id:'B3.1',q:"On which chart is the entry-trigger CISD?",
-       v:()=>ops([{l:'A',h:'Entry chart',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],3)},{l:'B',h:'The 1h',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],1)},{l:'C',h:'Setup chart',b:flow(['Daily C2','1h CISD (bias)','Setup chart 4h / 1h','Entry 15m / 5m'],2)}]),
-       o:["A · The entry chart (15m / 5m)","B · The 1h","C · The setup chart (4h / 1h)"]}]},
- {id:'B4',t:'Where do you exit, and how often do you trade?',plain:`Only Setup 3 has a target. Setups 1 and 2 have none. There is also no rule for risk per trade, moving the stop, or what happens after a stop-out.`,neutral:1,
+ {id:'B4',t:'Where do you exit, and how often do you trade?',plain:`The PDF gives a target only for Setup 3. The videos show targets for Setups 1 and 2 (see the Settled card, B4.1). Still open: moving the stop, risk per trade, what happens after a stop-out, and the minimum reward to risk.`,neutral:1,
   pic:()=>svgw(360,185,`<g font-size="11" font-weight="700" style="font-family:Helvetica,Arial,sans-serif"><line x1="20" x2="340" y1="30" y2="30" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,25,'T1: previous day high',GOOD,'start',11)}<line x1="20" x2="340" y1="62" y2="62" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,57,'T2: next liquidity pool / swing',GOOD,'start',11)}<line x1="20" x2="340" y1="94" y2="94" stroke="${GOOD}" stroke-dasharray="5 4"/>${tx(24,89,'T3: fixed reward, e.g. 2x the risk',GOOD,'start',11)}<rect x="200" y="112" width="140" height="34" fill="#fbe7b8" stroke="${ACC}"/>${tx(270,133,'ENTRY ZONE',ACC,'middle',11)}<line x1="20" x2="340" y1="166" y2="166" stroke="${BAD}" stroke-width="1.6"/>${tx(24,161,'STOP',BAD,'start',11)}</g>`),
-  qs:[{id:'B4.1',q:"Target for Setups 1 and 2 (the PDF gives none)?",o:["T1 · Previous day high / low","T2 · Nearest liquidity or swing","T3 · Fixed reward (e.g. 2x risk)","Other (write it)"]},
-      {id:'B4.2',q:"After price moves in your favour, do you move the stop?",dir:1,
+  qs:[{id:'B4.2',q:"After price moves in your favour, do you move the stop?",dir:1,
        v:d=>{const E=[{o:100,h:100.6,l:99.2,c:99.8},{o:99.8,h:101.8,l:99.6,c:101.5},{o:101.5,h:103,l:101,c:102.8},{o:102.8,h:104.4,l:102.4,c:104}];
         return ops([{l:'A',h:'Move to break-even',b:mc(E,{lines:[{p:100,color:GOOD,label:'stop moved to entry',bear:'stop moved to entry',i1:1}]},d)},{l:'B',h:'All in, all out',b:mc(E,{lines:[{p:98.2,color:BAD,label:'stop stays',bear:'stop stays',i1:0},{p:100,color:MUT,label:'entry',bear:'entry',i1:0}]},d)}])},
        o:["A · Yes, move it (write the rule)","B · No: all in, all out"]},
       {id:'B4.3',q:"How much of the account do you risk per trade? (write a number)",v:()=>card('e.g. 1% of a 10,000 account','= 100 lost if the stop is hit'),o:[]},
       {id:'B4.4',q:"After a stop-out, what can you do the same day?",
        v:()=>ops([{l:'A',h:'One and done',b:flow(['Trade 1 stopped ✗','Done for the day'],1)},{l:'B',h:'Second attempt',b:flow(['Trade 1 stopped ✗','Look for a second setup'],1)},{l:'C',h:'Re-enter',b:flow(['Trade 1 stopped ✗','Price returns to the zone','Enter again'],2)}]),
-       o:["A · One trade per day, done","B · A second attempt is allowed","C · Re-entry on the same setup"]}]},
+       o:["A · One trade per day, done","B · A second attempt is allowed","C · Re-entry on the same setup"]},
+      {id:'B4.5',q:"What is the smallest reward-to-risk you will take? (video 1 says over 2R; video 3 takes 1.75R)",o:["A · 2R or more","B · 1.75R is fine","C · No minimum, the level decides","D · Other (write it)"]}]},
  {id:'B5',t:'Which instrument and window is yours?',plain:`The PDF's window is the "indices" one. The killzone picture also shows a separate forex New York window. Your screenshot is gold (XAUUSD).`,neutral:1,
   pic:()=>timeline(SESS.concat([{a:8.5,b:11,y:6,col:GOOD,t:'Indices'},{a:7,b:10,y:28,col:'#b58a1f',t:'Forex NY'},{a:8.5,b:12,y:50,col:ACC,t:'PDF text'}]),[],110),
   qs:[{id:'B5.1',q:"What do you trade? (tick all)",m:1,v:()=>ops([{l:'1',h:'Gold',b:card('XAUUSD','gold')},{l:'2',h:'Indices',b:card('NQ / ES','stock indices')},{l:'3',h:'Forex',b:card('EURUSD …','currency pairs')}]),o:["1 · Gold (XAUUSD)","2 · Indices (NQ / ES)","3 · Forex pairs"]},
       {id:'B5.2',q:"Which New York window do you use for your instrument?",o:["A · 08:30 to 11:00 (green bar)","B · 08:30 to 12:00 (orange bar)","C · 07:00 to 10:00 (gold bar)","D · Other (write it)"]}]},
- {id:'B6',t:'What counts as a "key level"?',plain:`Setup 2 says London "did not reach a significant PD array or higher timeframe key level". A PD array is a price area where traders expect a reaction. Which of these count for you?`,
-  pic:d=>dchart([{o:98,h:99,l:96,c:96.5},{o:96.5,h:97.5,l:94.5,c:95},{o:95,h:97,l:94,c:96.5},{o:96.5,h:99,l:96,c:98.6},{o:98.6,h:101,l:98,c:100.4},{o:100.4,h:101.5,l:99,c:99.6},{o:99.6,h:100.2,l:97.5,c:98}],{h:225,lines:[{p:101.5,color:ACC,label:'1 previous day high',bear:'1 previous day low',i1:0},{p:94,color:ACC,label:'2 previous day low',bear:'2 previous day high',i1:0},{p:99.2,color:PUR,label:'3 equal highs',bear:'3 equal lows',i1:0},{p:104,color:MUT,label:'4 weekly high',bear:'4 weekly low',i1:0},{p:102.8,color:GOOD,label:'7 Asia/London high',bear:'7 Asia/London low',i1:0}],boxes:[{i1:3,i2:6,p1:97.3,p2:98.3,fill:'rgba(14,136,150,.15)',col:GOOD,label:'5 fair value gap',bear:'5 fair value gap'},{i1:1,i2:2,p1:94.4,p2:95.4,fill:'rgba(196,80,27,.15)',col:ACC,label:'6 order block',bear:'6 order block'}],aria:'candidate key levels'},d),
-  qs:[{id:'B6.1',q:"Which of these count as a key level? (tick all)",m:1,o:["1 · Previous day high / low","2 · Previous week high / low (4)","3 · Equal highs / lows","5 · Fair value gap on 4h / daily","6 · Order block on a higher timeframe","7 · Asia / London high or low"]}]},
- {id:'B7',t:'What counts as "expansion"?',plain:`Skip the day if London formed both the reversal and the expansion ("the daily range is likely done"). What is "expansion"? (This is the same skip rule as A4.2.)`,
+ {id:'B7',t:'What counts as "expansion"?',plain:`Skip the day if London formed both the reversal and the expansion ("the daily range is likely done"). What is "expansion"? (This is the skip rule from A4.2: it exists only in the PDF, no video mentions it.)`,
   pic:d=>dchart([{o:101,h:101.6,l:100,c:100.4},{o:100.4,h:100.9,l:97.8,c:98.4},{o:98.4,h:100.6,l:98.2,c:100.3},{o:100.3,h:105.4,l:100,c:105},{o:105,h:108,l:104.6,c:107.6}],{h:200,tags:[{i:1,pos:'bottom',text:'reversal',color:BAD},{i:3,pos:'top',text:'expansion?',color:GOOD},{i:4,pos:'top',text:'huge?',color:GOOD}],aria:'reversal and expansion'},d),
   qs:[{id:'B7.1',q:"What does expansion mean to you?",o:["A · London already moved most of a normal day's range","B · A strong move away from the reversal point","C · Other (write it)"]},
       {id:'B7.2',q:"Do you measure it with a number, or by eye?",v:()=>svgw(340,70,`<rect x="10" y="24" width="320" height="18" fill="#eadfca" stroke="#211c16"/><rect x="10" y="24" width="224" height="18" fill="rgba(196,80,27,.35)"/><line x1="234" x2="234" y1="16" y2="50" stroke="${ACC}" stroke-width="2"/>${tx(234,12,'e.g. 70% of the usual range',ACC,'middle',11)}${tx(10,62,'0%','#211c16','start',10)}${tx(330,62,'100% = a normal day','#211c16','end',10)}`),o:["A · By eye","B · A number (write it)"]}]},
@@ -271,10 +249,11 @@ const PARTS=[
   qs:[{id:'B9.1',q:"The times in the routine (08:30, 09:30, 10:00) are:",o:["A · Always New York clock time","B · Fixed UTC times"]}]},
  {id:'B10',t:'Words the PDF never explains',plain:`Order block, fair value gap, SMT, power of three and standard deviations are used but never defined. Below are the common textbook shapes. <b>Please confirm they match yours.</b> (The "protected swing" is in A7.)`,
   pic:d=>`<div class="pics" style="margin:0;padding:6px">`+[dchart([{o:100,h:100.6,l:99.8,c:100.4},{o:100.4,h:103,l:100.2,c:102.8},{o:102.8,h:103.6,l:101.6,c:103.2}],{h:170,noAxis:1,boxes:[{i1:0,i2:2,p1:100.6,p2:101.6,fill:'rgba(14,136,150,.2)',col:GOOD,label:'gap',bear:'gap'}],tags:[{i:1,pos:'top',text:'big candle',color:MUT}],aria:'fair value gap'},d),dchart([{o:101.5,h:102,l:100,c:100.6},{o:100.6,h:101.4,l:99.4,c:99.8},{o:99.8,h:103.8,l:99.6,c:103.4},{o:103.4,h:105,l:103,c:104.6}],{h:170,noAxis:1,boxes:[{i1:1,i2:1,p1:99.4,p2:101.4,fill:'rgba(196,80,27,.15)',col:ACC,label:'OB',bear:'OB'}],tags:[{i:2,pos:'top',text:'strong move',color:MUT}],aria:'order block'},d)].join('')+`</div>`,
-  after:`<div class="note"><b>Fair value gap:</b> a hole between candle 1's high and candle 3's low, left by a big candle in the middle. <b>Order block:</b> the last opposite candle before a strong move.</div>`,
+  after:`<div class="note"><b>Fair value gap:</b> a hole between candle 1's high and candle 3's low, left by a big candle in the middle. <b>Order block:</b> the last opposite candle before a strong move.<br><b>Note from the videos:</b> the instructor calls the whole <b>series of opposite-colour candles</b> that price closes through the order block, with a mean threshold at 50% of it (notes 01 and 03). That is wider than the picture on the right.</div>`,
   qs:[{id:'B10.1',q:"Is the left picture how you see a fair value gap?",o:["A · Yes","B · Not quite (write it)"]},
       {id:'B10.2',q:"Is the right picture how you see an order block?",o:["A · Yes","B · Not quite (write it)"]},
-      {id:'B10.3',q:"Do you have a source you trust for SMT, power of three and standard deviations?",v:()=>card('e.g. a video title, a website, a course name'),o:[]}]}
+      {id:'B10.3',q:"Do you have a source you trust for SMT, power of three and standard deviations?",v:()=>card('e.g. a video title, a website, a course name'),o:[]}]},
+ {id:'B-settled',t:'Settled from the PDF and the notes',nb:1,plain:`Answered from what the three videos show (the intro of this part allows that). One line each.`,custom:'settled',set:SETB}
  ]},
 {k:'C',name:'C · Indicator',ns:'Not sure yet',
  intro:`<b>Not building yet.</b> These answers become the rules of a future TradingView indicator that reads several timeframes and finds setups. Look at the mock-up first, then approve the safety rules, then answer the choices.`,
@@ -365,7 +344,7 @@ function remember(id,q){
 }
 function paintProg(){
   const n=all.filter(x=>isAns(x.q.id)).length;
-  $('#prog').style.width=(n/all.length*100)+'%';
+  $('#prog').style.width=(all.length?n/all.length*100:0)+'%';
   const pp=PARTS.find(p=>p.k===tab),pq=all.filter(x=>x.p===pp),pn=pq.filter(x=>isAns(x.q.id)).length;
   $('#stat').textContent=`${n}/${all.length} answered · this part ${pn}/${pq.length}`;
 }
@@ -435,15 +414,23 @@ function repaintHtml(){
    ${panel(248,'Candle closed: gone',cd(56,62,100,26,108,0,UPc)+`<text x="56" y="124" font-size="10" font-weight="700" fill="${BAD}" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif">signal vanished</text>`)}
    <text x="180" y="146" font-size="10" text-anchor="middle" fill="#5b5243" style="font-family:Helvetica,Arial,sans-serif">Rule P2: only trust a candle after it has closed</text></svg></div>`;
 }
+function settledHtml(it){
+  const rows=it.set.map(r=>{
+    const a=S[r[0]],has=a&&((a.c&&a.c.length)||(a.n&&a.n.trim())),
+      mine=has?`<div class="stat">Your earlier answer: ${esc([(a.c||[]).join(' + '),a.n||''].filter(Boolean).join(' | '))}</div>`:'';
+    return `<tr><td class="mono"><b>${esc(r[0])}</b></td><td><b>${esc(r[1])}</b><br>${esc(r[2])}${mine}</td><td>${esc(r[3])}<br><span class="cf cf-${r[4]}">${esc(r[4])}</span></td></tr>`}).join('');
+  return `<table class="t sett"><tr><th>ID</th><th>Question and answer</th><th>Source, confidence</th></tr>${rows}</table>`;
+}
 function renderView(){
   const p=PARTS.find(x=>x.k===tab);
   let h=`<div class="intro">${p.intro}</div>`;
   p.items.forEach(it=>{
-    h+=`<div class="card" id="it-${it.id}"><h2><span class="badge">${it.id}</span>${esc(it.t)}</h2>`;
+    h+=`<div class="card" id="it-${it.id}"><h2>${it.nb?'':`<span class="badge">${it.id}</span>`}${esc(it.t)}</h2>`;
     if(it.say)h+=`<div class="say">PDF says: ${esc(it.say.replace(/^PDF says: /,''))}</div>`;
     if(it.plain)h+=`<div class="plain">${it.plain}</div>`;
     if(it.custom==='mock')h+=`<div id="mock">${mockHtml()}</div>`;
     if(it.custom==='repaint')h+=repaintHtml();
+    if(it.custom==='settled')h+=settledHtml(it);
     h+=pics(it);
     (it.qs||[]).forEach(q=>{h+=qHtml(p,it,q)});
     h+=`</div>`;
