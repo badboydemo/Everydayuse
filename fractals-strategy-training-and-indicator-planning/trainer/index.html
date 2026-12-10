@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fractal Model Trainer</title>
-<meta name="claude:search" content="A paper-style field notebook for learning a candle-chart trading routine. Short diagram cards, then timed drills: Day 1 spots daily candle 2 sweeps, Day 2 confirms them with an hourly CISD. Progress ticks a pre-trade checklist. Works like flashcards or a quiz.">
+<meta name="claude:search" content="A paper-style field notebook for learning a candle-chart trading routine. Short diagram cards, then timed drills: Day 1 spots daily candle 2 sweeps, Day 2 confirms them with an hourly CISD, Day 3 drills sessions and timeframe pairs. Progress ticks a pre-trade checklist. Works like flashcards or a quiz.">
 <style>
 :root{--paper:#efe9dc;--card:#faf6ec;--chart:#ffffff;--line:#d5cbb6;--ink:#211c16;--mut:#7a705f;--acc:#c4501b;--up:#0e8896;--dn:#4a4a4a;--good:#2e7d5b;--bad:#c0392b}
 *{box-sizing:border-box}
@@ -82,11 +82,11 @@ table.map td.l{text-align:left;font-weight:700}
 <nav class="tabs" id="tabs">
   <button class="tab on" data-d="1">DAY 1 · BIAS</button>
   <button class="tab" data-d="2">DAY 2 · CISD</button>
-  <button class="tab" disabled>D3 SESSIONS</button>
-  <button class="tab" disabled>D4 ENTRY</button>
-  <button class="tab" disabled>D5 SETUPS</button>
-  <button class="tab" disabled>D6 FULL</button>
-  <button class="tab" disabled>D7 EXAM</button>
+  <button class="tab" data-d="3">DAY 3 · TIME</button>
+  <button class="tab" data-d="4">DAY 4 · ENTRY</button>
+  <button class="tab" data-d="5">DAY 5 · SETUPS</button>
+  <button class="tab" data-d="6">DAY 6 · FULL</button>
+  <button class="tab" data-d="7">DAY 7 · EXAM</button>
 </nav>
 
 <div class="card">
@@ -153,14 +153,51 @@ table.map td.l{text-align:left;font-weight:700}
     </div>
     <div class="fb" id="fb2"></div>
     <div class="nav"><span class="hint">Goal: 5 right in a row, under 6 sec each</span><button id="nq2" class="pri" disabled>Next <kbd>Enter</kbd></button></div>
-    <div class="done" id="dn2"><b>Day 2 complete.</b> Steps 1 and 2 are automatic. Tell Claude <b>"Day 3"</b> for sessions and timeframe pairs.</div>
+    <div class="done" id="dn2"><b>Day 2 complete.</b> Steps 1 and 2 are automatic. Open the Day 3 tab for sessions and timeframe pairs.</div>
   </div>
 </div>
+
+<!-- DAY 3 -->
+<div class="view" id="v3" hidden>
+  <div class="card slide">
+    <h2>Step 3 · Learn (3 cards)</h2>
+    <div id="slide3"></div>
+    <div class="nav"><button id="prev3">←</button><div class="dots" id="dots3"></div><button id="next3" class="pri">Next →</button></div>
+  </div>
+  <div class="card" id="drill3">
+    <h2>Step 3 · Drill: when and which chart?</h2>
+    <div class="test">
+      <div><b>1</b>Setup chart → entry chart</div>
+      <div><b>2</b>4h → 15m<br>1h → 5m</div>
+      <div><b>3</b>Clock = New York time</div>
+    </div>
+    <div class="stats"><div><b id="st3">0</b>streak</div><div><b id="ac3">–</b>accuracy</div><div><b id="tm3">–</b>avg sec</div><div><b id="bs3">0</b>best</div></div>
+    <div class="bar"><i id="pg3"></i></div>
+    <div id="chart3"></div>
+    <div class="ans">
+      <button data-a="a">A<br><kbd>1</kbd></button>
+      <button data-a="b">B<br><kbd>2</kbd></button>
+      <button data-a="c">C<br><kbd>3</kbd></button>
+    </div>
+    <div class="fb" id="fb3"></div>
+    <div class="nav"><span class="hint">Goal: 5 right in a row, under 5 sec each</span><button id="nq3" class="pri" disabled>Next <kbd>Enter</kbd></button></div>
+    <div class="done" id="dn3"><b>Day 3 complete.</b> Steps 1 to 3 are automatic. Tell Claude your accuracy and we build Day 4.</div>
+  </div>
+</div>
+
+
+<!-- DAYS 4-7 (built in script) -->
+<div id="vx"></div>
 
 <div class="card">
   <h2>Pre-trade checklist (ticks as you learn)</h2>
   <div class="ck"><div class="box" id="ck1"></div><div>Daily bias is marked from a candle 2 closure (sweep of a high or low, then a close back through it)</div></div>
   <div class="ck"><div class="box" id="ck2"></div><div>Hourly CISD closes through the series of candles that made the swing, in the same direction as the daily bias</div></div>
+  <div class="ck"><div class="box" id="ck3"></div><div>Timeframe pair is picked: setup chart 4h → enter on 15m, or 1h → enter on 5m, and you know if it is London or New York time</div></div>
+  <div class="ck"><div class="box" id="ck4"></div><div>Waits for the wick to form, and enters only after the hourly CISD, never before</div></div>
+  <div class="ck"><div class="box" id="ck5"></div><div>Reads London and picks the right setup: 1 Continuation, 2 Reversal, 3 Manipulation, or skip the day</div></div>
+  <div class="ck"><div class="box" id="ck6"></div><div>Runs the whole routine in order without looking anything up</div></div>
+  <div class="ck"><div class="box" id="ck7"></div><div>Passes the exam: 12 right in a row, no hints</div></div>
   <div style="text-align:right;margin-top:8px"><button class="reset" id="reset">Reset progress</button></div>
 </div>
 </main>
@@ -252,7 +289,7 @@ Learn(2,[
 
 /* ---------- generic drill ---------- */
 function Drill(cfg){
-  const n=cfg.n;let st;
+  const n=cfg.n,need=cfg.need||5;let st;
   try{st=JSON.parse(localStorage.getItem(cfg.key))}catch(e){}
   st=Object.assign({streak:0,best:0,right:0,total:0,secs:0,complete:false},st||{});
   const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(st))}catch(e){}};
@@ -260,9 +297,10 @@ function Drill(cfg){
     $('#st'+n).textContent=st.streak;$('#bs'+n).textContent=st.best;
     $('#ac'+n).textContent=st.total?Math.round(st.right/st.total*100)+'%':'–';
     $('#tm'+n).textContent=st.total?(st.secs/st.total).toFixed(1):'–';
-    $('#pg'+n).style.width=Math.min(100,st.streak/5*100)+'%';
+    $('#pg'+n).style.width=Math.min(100,st.streak/need*100)+'%';
     $('#ck'+n).classList.toggle('on',st.complete);$('#ck'+n).textContent=st.complete?'✓':'';
     $('#dn'+n).classList.toggle('show',st.complete);
+    if(window.__ready)refreshLocks();
   };
   let cur,t0,answered=false;
   const btns=()=>document.querySelectorAll('#drill'+n+' .ans button');
@@ -272,24 +310,28 @@ function Drill(cfg){
     if(cfg.banner)$('#bias'+n).innerHTML=cfg.banner(cur);
     $('#fb'+n).className='fb';$('#fb'+n).innerHTML='';$('#nq'+n).disabled=true;
     btns().forEach(b=>b.disabled=false);
+    if(cfg.labels){const L=cfg.labels(cur),box=$('#drill'+n+' .ans');
+      box.style.gridTemplateColumns=L.length>3?'1fr 1fr':'1fr 1fr 1fr';
+      box.innerHTML=L.map((l,i)=>`<button data-a="${'abcd'[i]}">${l}<br><kbd>${i+1}</kbd></button>`).join('');bind()}
   };
   const answer=a=>{
     if(answered||$('#v'+n).hidden)return;answered=true;
     const dt=(Date.now()-t0)/1000,ok=a===cur.ans;
     st.total++;st.secs+=Math.min(dt,30);
     if(ok){st.right++;st.streak++;st.best=Math.max(st.best,st.streak)}else st.streak=0;
-    if(st.streak>=5)st.complete=true;
+    if(st.streak>=need)st.complete=true;
     save();paint();
     const fb=$('#fb'+n);fb.className='fb '+(ok?'ok':'no');
     fb.innerHTML=(ok?'':'<b>✗ Not quite.</b>')+cur.why+`<div class="hint" style="margin-top:4px">${dt.toFixed(1)} sec</div>`;
     $('#chart'+n).innerHTML=cfg.render(cur,true);
     btns().forEach(b=>b.disabled=true);$('#nq'+n).disabled=false;
   };
-  btns().forEach(b=>b.onclick=()=>answer(b.dataset.a));
+  const bind=()=>btns().forEach(b=>b.onclick=()=>answer(b.dataset.a));
+  bind();
   $('#nq'+n).onclick=newQ;
   document.addEventListener('keydown',e=>{
     if($('#v'+n).hidden)return;
-    const m={'1':cfg.keys[0],'2':cfg.keys[1],'3':cfg.keys[2]};
+    const m=cfg.labels?{'1':'a','2':'b','3':'c','4':'d'}:{'1':cfg.keys[0],'2':cfg.keys[1],'3':cfg.keys[2]};
     if(m[e.key])answer(m[e.key]);else if(e.key==='Enter'&&answered)newQ();
   });
   paint();newQ();
@@ -360,19 +402,140 @@ const d2=Drill({n:2,key:'fmt-d2-v1',keys:['yes','wait','wrong'],make:makeCISD,
   render:(c,rev)=>{const n=c.arr.length;
     return chart(c.arr,{lines:rev?[{p:c.line,label:'SERIES OPEN',color:ACC}]:[],tags:[{i:n-1,pos:'top',text:rev?c.tag:'?',color:rev?c.tagc:ACC}]})}});
 
-/* ---------- tabs + routine sync ---------- */
-const stepDay=['Day 1','Day 2','Day 3','Day 3','Day 4'];
+
+/* Day 3: sessions + timeframe pairs (times are New York clock; London 02:00-05:00 and NY open 08:30 are from the PDF) */
+const hm=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+function dayBar(mark,reveal){
+  const W=340,x=h=>10+h/24*(W-20);
+  let s=`<svg viewBox="0 0 ${W} 96" class="chart" role="img" aria-label="24 hour clock bar">`;
+  s+=`<rect x="${x(2)}" y="30" width="${x(5)-x(2)}" height="26" fill="rgba(122,112,95,.35)" stroke="${MUT}"/>`;
+  s+=`<rect x="${x(8.5)}" y="30" width="${x(11)-x(8.5)}" height="26" fill="rgba(196,80,27,.35)" stroke="${ACC}"/>`;
+  s+=`<rect x="${x(11)}" y="30" width="${x(12)-x(11)}" height="26" fill="rgba(196,80,27,.12)" stroke="${ACC}" stroke-dasharray="3 3"/>`;
+  s+=`<line x1="10" x2="${W-10}" y1="56" y2="56" stroke="${INK}"/>`;
+  [0,4,8,12,16,20,24].forEach(h=>{s+=`<line x1="${x(h)}" x2="${x(h)}" y1="56" y2="61" stroke="${INK}"/><text x="${x(h)}" y="74" font-size="10" text-anchor="middle" fill="#555" font-family="Helvetica,Arial,sans-serif">${String(h).padStart(2,'0')}</text>`});
+  if(reveal){
+    s+=`<text x="${(x(2)+x(5))/2}" y="24" text-anchor="middle" class="tag" fill="${MUT}">LONDON</text>`;
+    s+=`<text x="${(x(8.5)+x(12))/2}" y="24" text-anchor="middle" class="tag" fill="${ACC}">NEW YORK</text>`;}
+  s+=`<polygon points="${x(mark)-6},4 ${x(mark)+6},4 ${x(mark)},14" fill="${INK}"/><line x1="${x(mark)}" x2="${x(mark)}" y1="14" y2="56" stroke="${INK}" stroke-width="2"/>`;
+  s+=`<text x="${W/2}" y="90" text-anchor="middle" font-size="10" fill="${MUT}" font-family=Helvetica,Arial,sans-serif>New York time</text>`;
+  return s+'</svg>';
+}
+function ladder(tfBig,tfSmall,n,hl){
+  const W=340,pad=10,bw=(W-2*pad)/n;
+  let s=`<svg viewBox="0 0 ${W} 120" class="chart" role="img" aria-label="one ${tfBig} candle made of ${n} ${tfSmall} candles">`;
+  s+=`<rect x="${pad}" y="18" width="${W-2*pad}" height="34" fill="${CUP}" opacity=".85"/><text x="${W/2}" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">1 × ${tfBig} candle</text>`;
+  s+=`<text x="${W/2}" y="12" text-anchor="middle" class="tag" fill="${INK}">SETUP CHART: ${tfBig}</text>`;
+  for(let i=0;i<n;i++){const h=10+((i*37)%17),up=(i*5)%3!==0;
+    s+=`<rect x="${pad+i*bw+1}" y="${96-h}" width="${bw-2}" height="${h}" fill="${up?CUP:CDN}"/>`;}
+  s+=`<text x="${W/2}" y="114" text-anchor="middle" class="tag" fill="${ACC}">ENTRY CHART: ${n} × ${tfSmall}</text>`;
+  return s+'</svg>';
+}
+Learn(3,[
+ ()=>`<h3>1 · Two windows a day</h3><p><b>London</b> 02:00 to 05:00 is the warm-up: you only <b>read</b> it. <b>New York</b> opens 08:30: you <b>trade</b>.</p>`+dayBar(3.5,true)+`<div class="hint" style="margin-top:6px">New York end time (11:00 or 12:00) is still being checked with the videos, so it is not drilled. Clock is New York time.</div>`,
+ ()=>`<h3>2 · Big chart = idea, small = entry</h3><p>Daily candle 2 gave the bias. Now the setup chart is <b>4h</b> and you enter on <b>15m</b>.</p>`+ladder('4h','15m',16),
+ ()=>`<h3>3 · The faster pair</h3><p>Setup chart <b>1h</b>, enter on <b>5m</b>. Same idea, smaller steps.</p>`+ladder('1h','5m',12)+`<table class="map" style="margin-top:8px"><tr><td class="l">Setup chart</td><td class="l">Enter on</td></tr><tr><td>4h</td><td>15m</td></tr><tr><td>1h</td><td>5m</td></tr></table>`
+]);
+function makeT(){
+  const kind=pick(['pair','pair','time','time','time']);
+  if(kind==='pair'){
+    const big=pick(['4h','1h']),ans=big==='4h'?'15m':'5m',opts=['5m','15m','1h'];
+    return{kind,big,ans:'abc'[opts.indexOf(ans)],opts,
+      why:`<b>${big} → ${ans}</b>Setup on the ${big} chart, enter on the ${ans} chart.`};
+  }
+  const grp=pick(['L','N','X','X']),T={L:[2.5,3,3.5,4.25,4.75],N:[8.75,9.5,9.75,10.25,10.75],X:[0.5,6,13.5,16,20,22.25]};
+  const t=pick(T[grp]),opts=['London','New York','Neither'],ans={L:'a',N:'b',X:'c'}[grp];
+  return{kind,t,ans,opts,why:grp==='X'?`<b>Neither</b>${hm(t)} is outside both windows. No setup hunting now.`:`<b>${opts[grp==='L'?0:1]}</b>${hm(t)} is inside the ${grp==='L'?'London warm-up (02:00 to 05:00): read only':'New York window (opens 08:30): trade'}.`};
+}
+const d3=Drill({n:3,key:'fmt-d3-v1',keys:['a','b','c'],make:makeT,
+  labels:c=>c.opts,
+  render:(c,rev)=>c.kind==='pair'
+    ?`<div class="bias bull"><span>The setup chart is</span><span>${c.big}</span></div><div style="text-align:center;font:700 22px Georgia,serif;padding:26px 0;border:1px solid var(--line);background:#fff">Which chart do you ENTER on?</div>`
+    :`<div class="bias bull"><span>New York time is</span><span>${hm(c.t)}</span></div>`+dayBar(c.t,rev)});
+
+/* ---------- Days 4-7 ---------- */
+const STEPS=['Mark the daily bias','Confirm on 1h with CISD','Pick the timeframe pair','Let the wick form, wait','Enter from the protected swing'];
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const qBox=(top,body)=>`<div class="bias bull"><span>${top}</span></div><div style="padding:18px 12px;border:1px solid var(--line);background:#fff;font:700 19px/1.3 Georgia,serif">${body}</div>`;
+function view(n,title,test,goal,done,learn){
+  return `<div class="view" id="v${n}" hidden>${learn?`<div class="card slide"><h2>Step ${n===4?'4 and 5':'5'} · Learn (${learn} cards)</h2><div id="slide${n}"></div><div class="nav"><button id="prev${n}">←</button><div class="dots" id="dots${n}"></div><button id="next${n}" class="pri">Next →</button></div></div>`:''}
+  <div class="card" id="drill${n}"><h2>${title}</h2>
+  <div class="test">${test.map((t,i)=>`<div><b>${i+1}</b>${t}</div>`).join('')}</div>
+  <div class="stats"><div><b id="st${n}">0</b>streak</div><div><b id="ac${n}">–</b>accuracy</div><div><b id="tm${n}">–</b>avg sec</div><div><b id="bs${n}">0</b>best</div></div>
+  <div class="bar"><i id="pg${n}"></i></div><div id="chart${n}"></div><div class="ans"></div><div class="fb" id="fb${n}"></div>
+  <div class="nav"><span class="hint">${goal}</span><button id="nq${n}" class="pri" disabled>Next <kbd>Enter</kbd></button></div>
+  <div class="done" id="dn${n}">${done}</div></div></div>`;
+}
+$('#vx').innerHTML=
+ view(4,'Step 4 and 5 · Drill: what comes next?',['Know the 5 steps in order','Wait for the wick','Never enter before the CISD'],'Goal: 5 right in a row, under 5 sec each','<b>Day 4 complete.</b> The order of the routine is automatic. Open Day 5.',2)+
+ view(5,'Setups · Drill: what did London do?',['Read London 02:00 to 05:00','Match it to a setup','Both reversal and expansion = skip'],'Goal: 5 right in a row, under 6 sec each','<b>Day 5 complete.</b> You can pick the setup from London. Open Day 6.',2)+
+ view(6,'Full routine · Drill: mixed questions',['Bias','CISD','Time and pair','Setups'],'Goal: 8 right in a row, no hints','<b>Day 6 complete.</b> Open Day 7: the exam.',0)+
+ view(7,'Exam · 12 right in a row',['Everything mixed','No hints before you answer','One miss = streak back to 0'],'Goal: 12 right in a row','<b>Day 7 complete. The routine is automatic.</b> Tell Claude your results; next is chart replay and the indicator.',0);
+
+Learn(4,[
+ ()=>`<h3>1 · The 5 steps, in order</h3><table class="map"><tr><td class="l">1</td><td class="l">Mark the daily bias</td></tr><tr><td class="l">2</td><td class="l">Confirm on 1h with CISD</td></tr><tr><td class="l">3</td><td class="l">Pick the timeframe pair</td></tr><tr><td class="l">4</td><td class="l">Let the wick form, wait</td></tr><tr><td class="l">5</td><td class="l">Enter from the protected swing</td></tr></table>`,
+ ()=>`<h3>2 · Wait, then enter</h3><p>You do <b>not</b> enter on the first push. The sweep wick forms first, then the CISD confirms, then you enter.</p><div class="hint">"Protected swing" is not defined in the PDF. We are confirming the exact rule from the videos, so it is not drilled yet.</div>`
+]);
+Learn(5,[
+ ()=>`<h3>1 · London tells you the setup</h3><table class="map"><tr><td class="l">London did</td><td class="l">Setup</td></tr><tr><td>Swept a high/low, wick, CISD</td><td>1 Continuation</td></tr><tr><td>Did not reach a key level</td><td>2 Reversal</td></tr><tr><td>Consolidated</td><td>3 Manipulation</td></tr><tr><td>Reversal and expansion both</td><td>Skip</td></tr></table><div class="hint" style="margin-top:6px">From the PDF. We are still checking it against the videos.</div>`,
+ ()=>`<h3>2 · Setup 3 in one line</h3><p>London goes sideways. New York <b>sweeps</b> the London range, a <b>CISD</b> confirms, you <b>enter</b> at an order block or fair value gap, <b>stop</b> beyond the sweep.</p>`
+]);
+function makeOrder(){
+  const i=Math.floor(Math.random()*4),ans=STEPS[i+1];
+  const o=shuf([ans,...shuf(STEPS.filter((_,k)=>k!==i&&k!==i+1)).slice(0,2)]);
+  return{opts:o,ans:'abc'[o.indexOf(ans)],q:`You just finished step ${i+1}: <u>${STEPS[i]}</u>. What is next?`,why:`<b>${ans}</b>Step ${i+2} comes after step ${i+1}.`};
+}
+const SETUPS=[['London swept a high or low, made the daily wick, CISD confirmed','1 Continuation'],['London did not reach a key level','2 Reversal'],['London consolidated, no clear high or low','3 Manipulation'],['London formed both the reversal and the expansion','Skip the day']];
+function makeSetup(){
+  const k=pick(SETUPS),o=['1 Continuation','2 Reversal','3 Manipulation','Skip the day'];
+  return{opts:o,ans:'abcd'[o.indexOf(k[1])],q:k[0]+'.',why:`<b>${k[1]}</b>${k[0]} → ${k[1]}.`};
+}
+const POOL=[
+ ['Daily low swept, candle closed back above C1\'s low. Bias?',['Bullish','Bearish','No bias'],0,'Sweep of the low + close back above = bullish C2.'],
+ ['Daily high swept, but the candle closed ABOVE C1\'s high. Bias?',['Bearish','Bullish','No bias'],2,'No close back through = breakout, not a C2.'],
+ ['Price stayed inside C1\'s range all day. Bias?',['No bias','Bullish','Bearish'],0,'Nothing swept = no bias.'],
+ ['Hourly wick pokes past the series open, but the body closes back. CISD?',['Yes, confirmed','Not yet','Wrong way'],1,'Wicks do not count. Wait for a body close.'],
+ ['A candle body closes past the series open, same way as the bias. CISD?',['Not yet','Confirmed','Skip the day'],1,'Body close past the series open = CISD.'],
+ ['London window (New York time): what do you do in it?',['Read it','Trade it','Ignore it'],0,'London 02:00 to 05:00 is read only. You trade New York.'],
+ ['New York window opens at:',['05:00','08:30','13:00'],1,'New York opens 08:30.'],
+ ['Setup chart 4h. You enter on:',['5m','1h','15m'],2,'4h → 15m.'],
+ ['Setup chart 1h. You enter on:',['5m','15m','4h'],0,'1h → 5m.'],
+ ['Setup 3 (per the PDF): where does the stop go?',['At the entry','Beyond the sweep','At the target'],1,'Stop beyond the sweep.'],
+ ['Setup 3 (per the PDF): where do you enter after the CISD?',['At an order block or fair value gap','On the sweep wick itself','Before the CISD'],0,'Enter at an order block or fair value gap.'],
+ ['London formed both the reversal and the expansion. What do you do?',['Trade setup 1','Skip the day','Trade setup 3'],1,'Both reversal and expansion = skip the day.'],
+ ['Can you enter before the hourly CISD is confirmed?',['Yes, early is better','No, wait for it','Only on the 15m'],1,'CISD is step 2. Entry is step 5.']
+];
+function makePool(){const p=pick(POOL);return{opts:p[1],ans:'abc'[p[2]],q:p[0],why:`<b>${p[1][p[2]]}</b>${p[3]}`}}
+const qRender=top=>(c,rev)=>qBox(top,c.q);
+const d4=Drill({n:4,key:'fmt-d4-v1',keys:[],make:makeOrder,labels:c=>c.opts,render:qRender('Routine order')});
+const d5=Drill({n:5,key:'fmt-d5-v1',keys:[],make:makeSetup,labels:c=>c.opts,render:qRender('London read')});
+const d6=Drill({n:6,key:'fmt-d6-v1',keys:[],need:8,make:()=>pick([makePool,makePool,makePool,makeOrder,makeSetup,makeT])(),labels:c=>c.opts,
+  render:(c,rev)=>c.kind?d3cfgRender(c,rev):qBox('Full routine',c.q)});
+const d7=Drill({n:7,key:'fmt-d7-v1',keys:[],need:12,make:()=>pick([makePool,makePool,makePool,makeOrder,makeSetup,makeT])(),labels:c=>c.opts,
+  render:(c,rev)=>c.kind?d3cfgRender(c,rev):qBox('Exam',c.q)});
+function d3cfgRender(c,rev){return c.kind==='pair'?qBox('Setup chart is '+c.big,'Which chart do you ENTER on?'):qBox('New York time is '+hm(c.t),'Which window is it?')+(rev?dayBar(c.t,true):'')}
+
+/* ---------- tabs + routine sync + locks ---------- */
+const DAYKEYS=['fmt-d1-v1','fmt-d2-v1','fmt-d3-v1','fmt-d4-v1','fmt-d5-v1','fmt-d6-v1','fmt-d7-v1'];
+const isDone=d=>{try{return !!JSON.parse(localStorage.getItem(DAYKEYS[d-1])).complete}catch(e){return false}};
+const stepDay=['Day 1','Day 2','Day 3','Day 4','Day 4'];
+const ON={1:[0],2:[1],3:[2],4:[3,4],5:[],6:[0,1,2,3,4],7:[0,1,2,3,4]};
+function refreshLocks(){
+  document.querySelectorAll('.tab[data-d]').forEach(t=>{const d=+t.dataset.d,lock=d>1&&!isDone(d-1);
+    t.disabled=lock;t.title=lock?'Finish Day '+(d-1)+' first':'';
+    t.textContent=(lock?'🔒 ':'')+t.textContent.replace('🔒 ','');});
+}
 function setDay(d){
+  if(d>1&&!isDone(d-1))return;
   document.querySelectorAll('.tab[data-d]').forEach(t=>t.classList.toggle('on',+t.dataset.d===d));
-  $('#v1').hidden=d!==1;$('#v2').hidden=d!==2;
+  for(let k=1;k<=7;k++)$('#v'+k).hidden=d!==k;
   document.querySelectorAll('#steps li').forEach((li,i)=>{
-    li.classList.toggle('on',i===d-1);
-    li.querySelector('small').textContent=i===d-1?'today':stepDay[i];
+    const on=ON[d].includes(i);li.classList.toggle('on',on);
+    li.querySelector('small').textContent=on?'today':stepDay[i];
   });
 }
 document.querySelectorAll('.tab[data-d]').forEach(t=>t.onclick=()=>setDay(+t.dataset.d));
-$('#reset').onclick=()=>{d1.reset();d2.reset()};
-setDay(1);
+$('#reset').onclick=()=>{[d1,d2,d3,d4,d5,d6,d7].forEach(x=>x.reset());refreshLocks();setDay(1)};
+window.__ready=true;refreshLocks();setDay(1);
 </script>
 </body>
 </html>
